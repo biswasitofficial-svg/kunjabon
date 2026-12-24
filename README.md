@@ -28,6 +28,7 @@
 - [Brand strategy](docs/brand-strategy.md)
 - [Final visual identity system](docs/visual-identity-design-system.md)
 - [Landing page wireframe and Bengali copy](docs/landing-page-wireframe-copy.md)
+- [Interactive storytelling and asset provenance](docs/interactive-storytelling.md)
 - [Task 06 front-end implementation status](docs/task-06-implementation-status.md)
 
 ## Task roadmap

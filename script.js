@@ -3,89 +3,57 @@ const products={
   "1kg":{label:"Patali Gur · 1kg",price:499},
   "2kg":{label:"Family Pack · 2kg",price:949}
 };
+const deliveryCharge=50;
 const productSelect=document.querySelector("#product-select");
 const quantity=document.querySelector("#quantity");
 const paymentSelect=document.querySelector("#payment-select");
 const paymentFields=document.querySelector("#payment-fields");
-const subtotalNode=document.querySelector("#subtotal");
-const totalNode=document.querySelector("#total");
-const stickyLabel=document.querySelector("#sticky-product-label");
-const stickyPrice=document.querySelector("#sticky-product-price");
 const stickyBuy=document.querySelector("#sticky-buy");
-const deliveryCharge=50;
-
+const isProduct=key=>Object.hasOwn(products,key);
 function money(value){return "৳"+Number(value).toLocaleString("en-BD");}
 function updateSummary(){
-  const product=products[productSelect.value];
-  const qty=Math.max(1,Math.min(20,Number(quantity.value)||1));
+  if(!productSelect || !quantity) return;
+  const product=isProduct(productSelect.value)?products[productSelect.value]:null;
+  const qty=Math.max(1,Math.min(20,Math.trunc(Number(quantity.value)||1)));
   const subtotal=product?product.price*qty:0;
-  subtotalNode.textContent=money(subtotal);
-  totalNode.textContent=money(subtotal+deliveryCharge);
-  if(product){
-    stickyLabel.textContent=product.label+" · "+qty+" pack"+(qty>1?"s":"");
-    stickyPrice.textContent=money(product.price*qty)+" · Buy now";
-    stickyBuy.setAttribute("aria-label","Order "+product.label+" for "+money(product.price*qty));
-    stickyBuy.classList.add("has-selection");
-  }else{
-    stickyLabel.textContent="Choose your pack";
-    stickyPrice.textContent="Buy now";
-    stickyBuy.setAttribute("aria-label","Choose a KUNJABON product");
-    stickyBuy.classList.remove("has-selection");
-  }
+  document.querySelector("#subtotal").textContent=money(subtotal);
+  document.querySelector("#total").textContent=money(subtotal+deliveryCharge);
 }
 function updatePaymentFields(){
+  if(!paymentSelect || !paymentFields)return;
   const needsProof=["bkash","nagad","rocket","bank"].includes(paymentSelect.value);
   paymentFields.hidden=!needsProof;
+  paymentFields.querySelectorAll("input").forEach(input=>{input.disabled=!needsProof;});
 }
-function goToOrder(){
-  if(!productSelect.value){
-    document.querySelector("#products").scrollIntoView({behavior:"smooth",block:"start"});
-    return;
-  }
-  document.querySelector("#order").scrollIntoView({behavior:"smooth",block:"start"});
-}
-document.querySelectorAll(".select-product").forEach(button=>button.addEventListener("click",()=>{
-  productSelect.value=button.dataset.product;
+if(productSelect && quantity){
+  const params=new URLSearchParams(location.search);
+  const initial=params.get("product");
+  if(isProduct(initial))productSelect.value=initial;
+  const count=Number(params.get("quantity"));
+  if(Number.isInteger(count)&&count>=1&&count<=20)quantity.value=String(count);
+  productSelect.addEventListener("change",updateSummary);
+  quantity.addEventListener("input",updateSummary);
+  paymentSelect.addEventListener("change",updatePaymentFields);
+  document.querySelector("#order-form").addEventListener("submit",event=>{
+    event.preventDefault();
+    const feedback=document.querySelector("#form-feedback");
+    if(!event.currentTarget.reportValidity())return;
+    feedback.textContent="এটি শুধু checkout preview। কোনো অর্ডার পাঠানো হয়নি, টাকা নেওয়া হয়নি এবং তথ্য সংরক্ষণ করা হয়নি।";
+  });
+  updatePaymentFields();
   updateSummary();
-  goToOrder();
-}));
-productSelect.addEventListener("change",updateSummary);
-quantity.addEventListener("input",updateSummary);
-paymentSelect.addEventListener("change",updatePaymentFields);
-stickyBuy.addEventListener("click",goToOrder);
-
+}
+if(stickyBuy)stickyBuy.addEventListener("click",()=>document.querySelector("#products")?.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}));
 const menuToggle=document.querySelector(".menu-toggle");
 const nav=document.querySelector(".main-nav");
-menuToggle.addEventListener("click",()=>{
-  const open=nav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded",String(open));
-  menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
-});
-nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
-  nav.classList.remove("open");
-  menuToggle.setAttribute("aria-expanded","false");
-}));
-
-const revealItems=document.querySelectorAll("[data-reveal]");
-if("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-  const revealObserver=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  },{threshold:0.14,rootMargin:"0px 0px -35px 0px"});
-  revealItems.forEach(item=>revealObserver.observe(item));
-}else{
-  revealItems.forEach(item=>item.classList.add("is-visible"));
+if(menuToggle && nav){
+  function closeMenu(){nav.classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","Open navigation");}
+  menuToggle.addEventListener("click",()=>{
+    const open=nav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded",String(open));
+    menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+  });
+  nav.querySelectorAll("a").forEach(link=>link.addEventListener("click",closeMenu));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&nav.classList.contains("open")){closeMenu();menuToggle.focus();}});
 }
-
-document.querySelector("#year").textContent=new Date().getFullYear();
-document.querySelector("#order-form").addEventListener("submit",event=>{
-  event.preventDefault();
-  const feedback=document.querySelector("#form-feedback");
-  if(!event.currentTarget.reportValidity())return;
-  feedback.textContent="ফর্মের নকশা প্রস্তুত। লাইভ অর্ডার গ্রহণ ও পেমেন্ট যাচাই পরবর্তী ধাপে সংযুক্ত করা হবে।";
-});
-updateSummary();
+const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();
