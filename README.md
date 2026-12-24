@@ -28,6 +28,7 @@
 - [Brand strategy](docs/brand-strategy.md)
 - [Final visual identity system](docs/visual-identity-design-system.md)
 - [Landing page wireframe and Bengali copy](docs/landing-page-wireframe-copy.md)
+- [Task 06 front-end implementation status](docs/task-06-implementation-status.md)
 
 ## Task roadmap
 1. Supplier and cost assumptions
@@ -35,7 +36,7 @@
 3. Pricing and bundle model
 4. Brand identity — approved logo direction
 5. Single-page landing-page blueprint — completed
-6. Responsive landing-page development
+6. Responsive landing-page development — front-end scaffold committed
 7. Order, payment and WhatsApp integration
 8. Functional, mobile and security testing
 9. Facebook/social launch materials
