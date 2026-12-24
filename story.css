@@ -167,3 +167,44 @@ body{background:var(--paper);overflow-x:clip}
 .checkout-page .order-intro>p{color:#4c5e41;font-size:13px;margin:4px 0 0;line-height:1.9}
 .checkout-page .order-form{color:var(--ink);box-shadow:0 16px 38px #183d2b14}
 @media(max-width:700px){.checkout-page .order-section{padding:22px 0 34px}.checkout-page .order-intro h2{font-size:26px}.checkout-page .order-layout{gap:12px}.checkout-page .order-form{padding-top:17px}}
+
+/* Feedback pass: a compact, centered mobile nav instead of a hamburger menu. */
+.landing-page .site-header{max-width:none}
+.landing-page .announcement{font-size:12px;font-weight:600;letter-spacing:.01em;gap:14px;text-align:center}
+.landing-page .hero-copy,.landing-page .story,.landing-page .section-heading,.landing-page .origin-copy,.landing-page .order-steps,.landing-page .contact-inner,.landing-page .why-grid,.landing-page .review-empty,.landing-page .footer-main{text-align:center}
+.landing-page .hero-description,.landing-page .story-grid p,.landing-page .section-heading>p,.landing-page .steps-grid>div>p,.landing-page .contact-inner p{margin-left:auto;margin-right:auto}
+.landing-page .hero-actions,.landing-page .hero-notes,.landing-page .hero-copy .eyebrow{justify-content:center}
+.landing-page .story-grid{grid-template-columns:1fr;gap:16px;max-width:760px;margin:20px auto 0}
+.landing-page .section-heading{display:block}
+.landing-page .section-heading>p{max-width:600px;margin-top:12px}
+.landing-page .price-note{max-width:820px;text-align:center;margin:20px auto 0}
+.landing-page .product-info{flex-direction:column;text-align:center;gap:8px;align-items:center}
+.offer-pricing{display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.35}
+.offer-pricing .regular-price{font:600 13px var(--sans);color:#59644d}
+.offer-pricing>small{font:600 10px var(--sans);color:#59644d}
+.offer-pricing .offer-price{font:800 25px var(--sans);color:var(--forest)}
+.offer-pricing .launch-label{color:#365d3b}
+.landing-page .steps-grid ol{text-align:center}
+.landing-page .steps-grid li{justify-content:center}
+.landing-page .review-empty{justify-content:center}
+.landing-page .contact-inner{display:flex;justify-content:center;align-items:center;flex-direction:column;gap:20px}
+.landing-page .contact-action{justify-content:center;text-align:center}
+.landing-page .footer-main{justify-content:center;align-items:center;flex-direction:column;gap:18px}
+.landing-page .footer-links{justify-content:center;flex-wrap:wrap}
+.landing-page .footer-bottom{justify-content:center;text-align:center;gap:24px}
+@media(max-width:960px){
+html{scroll-padding-top:112px}
+.landing-page .site-header{display:grid;grid-template-columns:1fr;grid-template-rows:45px auto;justify-items:center;align-content:center;gap:0;height:auto;min-height:0;padding:3px 8px 0;background:rgba(249,245,234,.97)}
+.landing-page .site-header .brand-lockup{grid-column:1;grid-row:1;justify-self:center;gap:6px}
+.landing-page .main-nav{display:flex;position:static;grid-row:2;grid-column:1;justify-content:center;align-items:center;flex-direction:row;gap:0;padding:0;width:100%;max-width:500px;margin:0;max-height:none;overflow:visible;background:transparent;box-shadow:none;border-radius:0}
+.landing-page .main-nav .nav-desktop-only,.landing-page .main-nav .button{display:none}
+.landing-page .main-nav>a:not(.button){flex:1;min-width:0;display:flex;justify-content:center;align-items:center;height:37px;padding:0 3px;font:600 11px var(--sans);border-bottom:2px solid transparent;white-space:nowrap}
+.landing-page .main-nav>a:not(.button):after{display:none}
+.landing-page .main-nav>a[aria-current="location"],.landing-page .main-nav>a:hover{color:var(--forest);border-bottom-color:var(--moss)}
+.landing-page .announcement{height:32px;font-size:11px}
+.landing-page .review-empty{flex-direction:column;gap:0}
+.landing-page .review-mark{align-self:center;flex:0 0 auto;height:40px}
+.landing-page .steps-grid{grid-template-columns:1fr;gap:18px}
+.landing-page .steps-grid li{justify-content:center}
+}
+@media(max-width:360px){.landing-page .main-nav>a:not(.button){font-size:10.5px}.landing-page .announcement{font-size:10px;gap:7px}}

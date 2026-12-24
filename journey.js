@@ -12,3 +12,10 @@ if(panels.length){
     panels.forEach(panel=>observer.observe(panel));
   }
 }
+const tabs=[...document.querySelectorAll('.landing-page .main-nav a[href^="#"]:not(.button)')];
+if(tabs.length){
+  function selectTab(hash){tabs.forEach(tab=>{if(tab.getAttribute('href')===hash)tab.setAttribute('aria-current','location');else tab.removeAttribute('aria-current');});}
+  tabs.forEach(tab=>tab.addEventListener('click',()=>selectTab(tab.getAttribute('href'))));
+  selectTab(location.hash||'#home');
+  window.addEventListener('hashchange',()=>selectTab(location.hash||'#home'));
+}
