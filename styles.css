@@ -123,3 +123,22 @@ body{background:var(--white);font-size:16px;line-height:1.85}
 .product-visual-one .pack-display{background:radial-gradient(circle at 50% 40%,#f7f4e9 0,#e6ead9 70%)}
 .product-visual-two .pack-display{background:radial-gradient(circle at 50% 40%,#fffdf4 0,#dce3d2 72%)}
 .product-visual-three .pack-display{background:radial-gradient(circle at 50% 40%,#fffaf0 0,#e9dfcf 72%)}
+
+/* Official KUNJABON identity lockup — clean two-colour vector mark + live typography */
+.brand-lockup{display:inline-flex;align-items:center;gap:13px;min-width:0;color:var(--forest);flex-shrink:0}
+.brand-mark{display:block;width:54px;height:51px;object-fit:contain;flex:0 0 auto}
+.brand-type{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;line-height:1.12}
+.brand-type strong{font-family:Inter,Arial,sans-serif;font-size:22px;font-weight:800;letter-spacing:.075em;color:var(--forest);line-height:1.15}
+.brand-type small{font-family:"Noto Serif Bengali","Noto Sans Bengali",serif;font-size:16px;font-weight:600;letter-spacing:.005em;color:var(--brown);line-height:1.35}
+.brand-footer .brand-mark{width:52px;height:49px}
+.brand-footer .brand-type strong{color:var(--cream);font-size:20px}
+.brand-footer .brand-type small{color:#d8dfd1;font-size:15px}
+@media(max-width:700px){
+ .brand-lockup{gap:9px}
+ .brand-mark{width:45px;height:43px}
+ .brand-type strong{font-size:18px;letter-spacing:.065em}
+ .brand-type small{font-size:14px}
+ .brand-footer .brand-mark{width:46px;height:44px}
+ .brand-footer .brand-type strong{font-size:18px}
+ .brand-footer .brand-type small{font-size:14px}
+}
