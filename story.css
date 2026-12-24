@@ -311,3 +311,44 @@ html{scroll-padding-top:112px}
 .landing-page .site-footer .footer-main>p{margin:0;color:#e1e8d8}
 .landing-page .site-footer .footer-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;color:#eee8d6}
 .landing-page .site-footer .footer-bottom{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}
+
+/* Latest typography: Bengali UI with Hind Siliguri, strong legible contrast. */
+:root{--bn:"Hind Siliguri","Noto Sans Bengali",sans-serif;--muted:#344c38;--ink:#183d2b}
+body{font-weight:500;color:#183d2b}
+.landing-page .hero-description,.landing-page .story-grid p,.landing-page .journey-intro p,.landing-page .journey-panel-copy p,.landing-page .section-heading>p,.landing-page .price-note,.landing-page .steps-grid>div>p,.landing-page .why-grid p,.landing-page .review-empty p{font-family:var(--bn);font-weight:600;color:#314a32;font-size:15px;line-height:1.75}
+.landing-page .hero h1,.landing-page .story h2,.landing-page .section-heading h2,.landing-page .journey-intro h2,.landing-page .journey-panel-copy h3,.landing-page .checkout-cta h2{font-weight:700;color:#183d2b}
+.landing-page .hero h1 em,.landing-page .section-heading h2 em,.landing-page .story h2 em{color:#426135}
+.landing-page .journey-flow#distribution .journey-intro p,.landing-page .journey-flow#enjoy .journey-intro p{color:#f4f2e1}
+.landing-page .journey-flow#distribution .journey-intro h2,.landing-page .journey-flow#enjoy .journey-intro h2{color:#fff7df}
+.site-header .brand-word-bn{font-family:"Noto Sans Bengali","Hind Siliguri",sans-serif;font-weight:900}
+.product-info p{color:#314a32;font-weight:600}
+.product-info h3{font-weight:800}
+.carousel-dots{display:none}
+@media(max-width:700px){
+.landing-page .hero-description,.landing-page .story-grid p,.landing-page .journey-intro p,.landing-page .journey-panel-copy p,.landing-page .section-heading>p,.landing-page .price-note,.landing-page .why-grid p,.landing-page .review-empty p{font-size:14px;line-height:1.75}
+.products-section .product-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:76%;gap:12px;padding:8px 12% 20px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#647b45 transparent;align-items:stretch;max-width:100%}
+.products-section .product-card{scroll-snap-align:center;scroll-snap-stop:always;min-width:0}
+.products-section .product-card .product-visual{height:220px}
+.products-section .product-card:hover{transform:none}
+.products-section .offer-pricing .offer-price{font-size:26px}
+.carousel-dots{display:flex;gap:9px;justify-content:center;margin:0 auto 8px}
+.carousel-dots button{border:0;background:#b0bd9b;width:9px;height:9px;border-radius:50%;padding:0;cursor:pointer;outline-offset:4px}
+.carousel-dots button[aria-current="true"]{background:#183d2b;width:24px;border-radius:999px}
+}
+/* FAQ groups with evergreen native disclosure controls. */
+.faq-section{padding-top:65px;padding-bottom:65px}
+.faq-groups{max-width:1030px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.faq-group{padding:20px 18px;border:1px solid #d0d9bf;border-radius:22px;background:#f8f5e8;box-shadow:0 12px 28px #183d2b0d}
+.faq-group h3{text-align:center;font:700 20px/1.5 var(--bn);color:#183d2b;margin:0 0 11px}
+.faq-group .faq-list{display:grid;gap:9px}
+.faq-group .faq-list details{background:#fffdf3;border:1px solid #d9e1cd;border-radius:14px;overflow:hidden;padding:0}
+.faq-group .faq-list summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;padding:13px 14px;color:#183d2b;font:700 15px/1.5 var(--bn);text-align:left;min-height:46px}
+.faq-group .faq-list summary::-webkit-details-marker{display:none}
+.faq-group .faq-list summary:after{display:none}
+.faq-group .faq-list summary i{display:grid;place-items:center;border-radius:50%;width:25px;height:25px;flex:0 0 25px;background:#e5ead9;color:#183d2b;font:700 17px var(--sans);font-style:normal}
+.faq-group .faq-list summary i:before{content:"+"}
+.faq-group .faq-list details[open] summary i:before{content:"−"}
+.faq-group .faq-list details[open]{border-color:#829e68}
+.faq-group .faq-list p{padding:0 14px 14px;margin:0;color:#314a32;font:500 14px/1.8 var(--bn);text-align:left}
+@media(max-width:700px){.faq-groups{grid-template-columns:1fr;gap:17px}.faq-group{padding:16px 11px}}
+@media(max-width:700px){.products-section .product-grid{grid-auto-columns:100%;scroll-padding-inline:12%}}

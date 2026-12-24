@@ -29,8 +29,8 @@ function renderCart(){
   const {count,subtotal,total}=cartTotals();
   setText("#cart-count",String(count));
   setText("#sticky-product-label",count?count+" pack"+(count===1?"":"s")+" in your cart":"Choose your pack");
-  setText("#sticky-product-price",count?money(subtotal)+" · Checkout":"Buy now");
-  if(stickyBuy)stickyBuy.setAttribute("aria-label",count?"Checkout with "+count+" packs":"Choose a KUNJABON product");
+  setText("#sticky-product-price",count?money(subtotal)+" · Checkout":"Checkout");
+  if(stickyBuy)stickyBuy.setAttribute("aria-label",count?"Checkout with "+count+" packs":"Open checkout");
   setText("#subtotal",money(subtotal));
   setText("#delivery-charge",money(count?deliveryCharge:0));
   setText("#total",money(total));
@@ -59,9 +59,7 @@ document.querySelectorAll(".select-product[data-product]").forEach(button=>{
   });
 });
 if(stickyBuy)stickyBuy.addEventListener("click",()=>{
-  if(cartTotals().count)window.location.href="checkout.html";
-  else if(document.querySelector("#products"))document.querySelector("#products").scrollIntoView({block:"start",behavior:"smooth"});
-  else window.location.href="products.html";
+  window.location.href="checkout.html";
 });
 const checkoutDialog=document.querySelector("#payment-dialog");
 let method="";
@@ -111,3 +109,17 @@ if(checkoutForm){
 }
 const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();
 renderCart();
+
+/* Mobile swipeable packs: center 1kg initially without scrolling the document. */
+for(const track of document.querySelectorAll("[data-product-carousel]")){
+  const cards=[...track.querySelectorAll(".product-card")];
+  const dots=[...track.parentElement.querySelectorAll("[data-card-index]")];
+  const mobile=window.matchMedia("(max-width: 700px)");
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  function leftFor(index){const a=cards[index].getBoundingClientRect(),b=track.getBoundingClientRect();return track.scrollLeft+a.left-b.left-(b.width-a.width)/2;}
+  function select(index,smooth=false){if(!mobile.matches||!cards[index])return;track.scrollTo({left:leftFor(index),behavior:smooth&&!reduced.matches?"smooth":"auto"});dots.forEach((dot,i)=>{if(i===index)dot.setAttribute("aria-current","true");else dot.removeAttribute("aria-current");});}
+  let pending=false;
+  track.addEventListener("scroll",()=>{if(pending||!mobile.matches)return;pending=true;requestAnimationFrame(()=>{pending=false;let best=0,distance=Infinity;cards.forEach((card,i)=>{const d=Math.abs(leftFor(i)-track.scrollLeft);if(d<distance){best=i;distance=d;}});dots.forEach((dot,i)=>{if(i===best)dot.setAttribute("aria-current","true");else dot.removeAttribute("aria-current");});});},{passive:true});
+  dots.forEach((dot,i)=>dot.addEventListener("click",()=>select(i,true)));
+  requestAnimationFrame(()=>select(1));mobile.addEventListener?.("change",()=>select(1));
+}
