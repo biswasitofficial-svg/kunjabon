@@ -39,6 +39,7 @@ if(productSelect && quantity){
     const feedback=document.querySelector("#form-feedback");
     if(!event.currentTarget.reportValidity())return;
     feedback.textContent="এটি শুধু checkout preview। কোনো অর্ডার পাঠানো হয়নি, টাকা নেওয়া হয়নি এবং তথ্য সংরক্ষণ করা হয়নি।";
+    if(typeof feedback.scrollIntoView==="function")feedback.scrollIntoView({block:"center",behavior:"auto"});
   });
   updatePaymentFields();
   updateSummary();
