@@ -232,3 +232,82 @@ html{scroll-padding-top:112px}
 .checkout-page .checkout-actionbar .form-submit{width:100%;margin:0;min-height:52px;border-radius:999px;font-size:14px}
 .checkout-page .form-feedback{scroll-margin-bottom:105px}
 @media(max-width:360px){.checkout-page .checkout-header{grid-template-columns:40px minmax(0,1fr) 40px}.checkout-page .checkout-back{width:39px;height:39px;min-height:39px}}
+/* Native cart and a separate themed payment sheet. */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.checkout-page .product-picker{margin-bottom:25px;scroll-margin-top:110px}
+.checkout-page .product-picker .form-heading{margin-bottom:13px}
+.checkout-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.checkout-product-card{min-width:0;display:flex;flex-direction:column;align-items:stretch;padding:8px 5px;border:1px solid #aebc9b80;border-radius:17px;background:#f1f0df;transition:box-shadow .2s,border-color .2s}
+.checkout-product-card.selected{background:#e9efdb;border-color:#4c7145;box-shadow:0 0 0 1px #4c7145}
+.pack-choice{display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px;border:0;background:transparent;color:var(--forest);cursor:pointer;font:600 12px var(--sans)}
+.pack-choice>small{font-size:11px;color:#4c5c43}
+.mini-pack{width:54px;height:77px;margin-bottom:6px;padding:18px 5px 5px;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:2px;background:linear-gradient(100deg,#aa794e,#d8b383 45%,#b28b5d);border-radius:3px 3px 6px 6px;box-shadow:0 7px 10px #5b4c302b;position:relative}
+.mini-pack:before{content:"";position:absolute;top:7px;left:5px;right:5px;height:3px;border-block:1px solid #815e3d40}
+.mini-pack img{width:21px;height:21px;background:#fff7e3;border-radius:3px;padding:2px}
+.mini-pack span{font:800 5px var(--sans);color:#234732}
+.mini-pack strong{font:700 7px var(--sans);color:#fff8dd;background:#183d2b;border-radius:2px;padding:2px 5px}
+.cart-stepper{display:flex;align-items:center;justify-content:center;gap:3px;margin-top:8px;font:700 13px var(--sans);color:var(--forest)}
+.cart-stepper button{width:29px;height:31px;border:1px solid #6b8a5d66;border-radius:10px;background:#fffdf2;color:var(--forest);font:700 17px var(--sans);cursor:pointer;display:grid;place-items:center}
+.cart-stepper button[data-plus]{background:#183d2b;color:white}
+.cart-stepper button:disabled{opacity:.36;cursor:default}
+.cart-stepper span{min-width:16px;text-align:center}
+.picker-note{font-size:11px;text-align:center;color:#59684f}
+.checkout-actionbar{display:flex;align-items:center;gap:15px}
+.checkout-total{flex:0 0 auto;min-width:94px;display:flex;flex-direction:column;gap:2px;color:var(--forest);padding-left:6px}
+.checkout-total small{font:600 11px var(--sans);color:#51604a}
+.checkout-total strong{font:800 21px var(--sans)}
+.checkout-page .checkout-actionbar .form-submit{flex:1;width:auto;justify-content:center}
+.payment-dialog{padding:0;border:0;background:transparent;max-width:min(500px,100%);width:min(500px,100%);max-height:90dvh;margin:auto auto 0;border-radius:25px 25px 0 0;color:var(--forest);box-shadow:0 -14px 65px #10291e40}
+.payment-dialog::backdrop{background:rgba(16,36,26,.55);backdrop-filter:blur(5px)}
+.payment-sheet{padding:23px 22px calc(24px + env(safe-area-inset-bottom));background:linear-gradient(145deg,#f7f1df,#e7edda);border-radius:25px 25px 0 0}
+.payment-sheet-header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.payment-sheet-header small{font:700 10px var(--sans);letter-spacing:.13em;color:#647b45}
+.payment-sheet-header h2{font:700 22px/1.3 var(--sans);margin:5px 0 0}
+.sheet-close{border:1px solid #183d2b30;background:#fffdf6;width:40px;height:40px;border-radius:50%;font:400 25px var(--sans);color:#183d2b;cursor:pointer;flex-shrink:0}
+.payment-sheet-total{display:flex;align-items:center;justify-content:space-between;padding:12px 0;margin-top:12px;font:600 13px var(--sans);border-bottom:1px solid #183d2b25}
+.payment-sheet-total strong{font:800 23px var(--sans)}
+.payment-list{display:grid;gap:9px;margin-top:15px}
+.payment-list[hidden],.payment-step[hidden]{display:none}
+.payment-option{display:grid;grid-template-columns:40px 1fr 18px;gap:10px;align-items:center;width:100%;padding:11px;border:1px solid #c4d1b4;border-radius:15px;background:#fffdf4;text-align:left;color:var(--forest);cursor:pointer}
+.payment-symbol{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#d8e5c8;color:#183d2b;font:800 17px var(--sans)}
+.payment-option>span:nth-child(2){display:flex;flex-direction:column;gap:3px}
+.payment-option strong{font:700 14px var(--sans)}
+.payment-option small{font:500 11px var(--sans);color:#64715a}
+.payment-option i{font:700 22px var(--sans)}
+.payment-sheet-note{font-size:11px;color:#53614c;text-align:center;margin:13px 0 0}
+.payment-step{padding:15px 0}
+.payment-step p{font-size:13px}
+.payment-unavailable{font-size:13px;line-height:1.7;padding:13px;border:1px solid #aab69b;border-radius:12px;background:#f8f4e6;margin:10px 0}
+.disabled-payment{width:100%;opacity:.55;cursor:not-allowed}
+.change-payment{display:block;margin:12px auto 0;border:0;background:transparent;color:var(--forest);text-decoration:underline;cursor:pointer;font:600 13px var(--sans)}
+.products-page .products-section{padding-top:42px}
+@media(max-width:360px){.checkout-product-grid{gap:6px}.checkout-product-card{padding:6px 3px}.mini-pack{width:47px;height:69px}.cart-stepper button{width:25px}.cart-stepper{gap:1px}.checkout-page .checkout-total strong{font-size:19px}}
+/* Stronger Bengali brand typography and a restrained, accessible offer highlight. */
+.site-header .brand-word-bn{font:900 23px/1.12 var(--bn);letter-spacing:0;align-self:center}
+.site-header .brand-word-en{font-weight:800;align-self:center}
+.site-header .brand-lockup .brand-mark{align-self:center}
+.offer-pulse{display:inline-block;font:800 10px/1.2 var(--sans);letter-spacing:.06em;color:#fdf2cd;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){.offer-pulse{animation:offer-highlight 3s ease-in-out infinite}@keyframes offer-highlight{0%,70%,100%{transform:scale(1);color:#fdf2cd;text-shadow:none}35%{transform:scale(1.035);color:#fff7bd;text-shadow:0 0 9px #d4d69577}}}
+@media(max-width:960px){.site-header .brand-word-bn{font-size:22px}}
+@media(max-width:360px){.site-header .brand-word-bn{font-size:19px}.offer-pulse{font-size:9px}}
+/* Story-specific alignment across desktop and phone. */
+.story-page main,.story-page .story,.story-page .story-grid,.story-page .journey-intro,.story-page .journey-panel-copy,.story-page .checkout-cta{text-align:center}
+.story-page .story-grid{max-width:720px;margin-inline:auto;justify-items:center}
+.story-page .story-grid>div{max-width:650px;margin-inline:auto}
+.story-page .story-grid h2,.story-page .story-grid p,.story-page .journey-intro p,.story-page .journey-panel-copy p{margin-inline:auto}
+.story-page .section-kicker{display:flex;justify-content:center;align-items:center;gap:8px}
+.story-page .journey-scenes{margin-inline:auto;justify-content:center}
+.story-page .journey-visual{display:grid;place-items:center}
+.story-page .journey-panel-copy h3,.story-page .journey-panel-copy small{text-align:center}
+.story-page .checkout-cta>.section-wrap{text-align:center}
+/* On the forest footer, the monochrome reversed mark has clear contrast. */
+.landing-page .site-footer{background:var(--forest);color:#f6efda;text-align:center}
+.landing-page .site-footer .footer-main{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:15px}
+.landing-page .site-footer .brand-footer{justify-content:center;gap:10px;margin:auto;min-width:0}
+.landing-page .site-footer .brand-footer .brand-mark{filter:brightness(0) invert(1);width:43px;height:41px;opacity:.98}
+.landing-page .site-footer .brand-footer .brand-type{align-items:flex-start;text-align:left}
+.landing-page .site-footer .brand-footer .brand-type strong{color:#fffdf4}
+.landing-page .site-footer .brand-footer .brand-type small{color:#f0e7c8;font-weight:800}
+.landing-page .site-footer .footer-main>p{margin:0;color:#e1e8d8}
+.landing-page .site-footer .footer-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;color:#eee8d6}
+.landing-page .site-footer .footer-bottom{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center}

@@ -1,19 +1,19 @@
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const script=fs.readFileSync('script.js','utf8');
-function test(pack,price){
-  function el(value=''){return {value,hidden:false,textContent:'',listeners:{},addEventListener(n,fn){this.listeners[n]=fn;},querySelectorAll(){return [this.input||={disabled:false}];},reportValidity(){return true;}}}
-  const nodes={'#product-select':el(''),'#quantity':el('1'),'#payment-select':el(''),'#payment-fields':el(),'#subtotal':el(),'#total':el(),'#order-form':el(),'#form-feedback':el()};
-  const doc={querySelector:s=>nodes[s]||null};
-  vm.runInNewContext(script,{document:doc,location:{search:'?product='+pack},URLSearchParams,window:{matchMedia:()=>({matches:true})}});
-  assert.equal(nodes['#product-select'].value,pack);
-  const money=n=>'৳'+n.toLocaleString('en-BD');
-  assert.equal(nodes['#total'].textContent,money(price+50));
-  nodes['#quantity'].value='2';nodes['#quantity'].listeners.input();
-  assert.equal(nodes['#total'].textContent,money(price*2+50));
-  nodes['#payment-select'].value='bkash';nodes['#payment-select'].listeners.change();assert.equal(nodes['#payment-fields'].hidden,false);
-  nodes['#payment-select'].value='cod';nodes['#payment-select'].listeners.change();assert.equal(nodes['#payment-fields'].hidden,true);
-  let prevented=false;nodes['#order-form'].listeners.submit({preventDefault(){prevented=true;},currentTarget:nodes['#order-form']});
-  assert.ok(prevented);assert.ok(nodes['#form-feedback'].textContent.includes('কোনো অর্ডার পাঠানো হয়নি'));
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
+const code=fs.readFileSync("script.js","utf8");
+function create(initial={}){
+ const values={};const storage={getItem:()=>JSON.stringify(initial),setItem:(_k,v)=>values.cart=JSON.parse(v)};
+ const ctx=vm.createContext({document:{querySelector:()=>null,querySelectorAll:()=>[]},localStorage:storage,console,location:{search:""},window:{}});
+ vm.runInContext(code,ctx);return {ctx,values};
 }
-for(const [k,v] of [['500g',269],['1kg',499],['2kg',949]])test(k,v);
-console.log('PASS: all three pack prices, quantity, delivery fee, payment-field toggles, preview-only no-network submission');
+const {ctx,values}=create();
+function run(s){return vm.runInContext(s,ctx);}
+assert.equal(run("cartTotals().total"),0);
+run("setQuantity('500g',1)");assert.equal(run("cartTotals().total"),319);
+run("setQuantity('1kg',2)");assert.equal(run("cartTotals().total"),1317);
+run("setQuantity('500g',0)");assert.equal(run("cartTotals().total"),1048);
+run("setQuantity('2kg',30)");assert.equal(run("cart['2kg']"),20);
+run("setQuantity('bad',7)");assert.equal(run("Object.hasOwn(cart,'bad')"),false);
+assert.equal(values.cart['1kg'],2);
+run("setQuantity('1kg',0);setQuantity('2kg',0)");assert.equal(run("cartTotals().total"),0);
+assert.equal(run("cleanCart({'500g':-1,'1kg':2,'2kg':21,'weird':3})['2kg']"),20);
+console.log("PASS cart quantities, pack prices, single delivery charge, cart persistence, invalid product rejection and empty cart");
