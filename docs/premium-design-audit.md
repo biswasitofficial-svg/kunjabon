@@ -1,0 +1,26 @@
+# KUNJABON visual direction: premium, human, editorial
+2026-12-24. Current live store reviewed in desktop and mobile browser at release 54217080bab50fa0d8ec9a9ed85ae84a8f46009c.
+
+## Findings
+1. Home: functioning but visually weak. Large centered copy occupies the first screen, a separate CSS pouch card lacks the tactile detail of the Thornfield/Botenz photography, and two CTAs plus floating checkout compete. Make one cohesive hero with a strong image, less copy, dark green editorial framing, one primary action, and an understated origin cue.
+2. Products: good working carousel/cart, but the three identical cards with identical repetitive decorative backgrounds read like a template. Let the 1kg hero pack carry the visual weight. Differentiate pack size through actual package/photo proportions, quieter styling and restrained price typography. Preserve left 2kg / center 1kg / right 500g, swipe, and non-navigating Add to Cart.
+3. Story: content and separate route are good; the long heading, small labels, repeated illustration cards and large gaps suppress the human story. Use a photo-led sequence with alternating compositions, full-width transitions, and only occasional vector motif. For verified Rajshahi imagery use owner/supplier photographs; licensed documentary examples may be shown only as accurately captioned reference examples, never as evidence of Kunjabon production. Replace illustration imagery at collection, pouring, boiling and food moments first. Retain concept drawings for unverified planned hub/exhibition steps.
+4. Checkout: functional journey and total are strong. Keep pack controls, address, total, themed payment chooser, and transparent unavailable backend. Reduce redundant labels without changing functionality. Sticky cart on desktop covers card bottoms; limit to mobile or reserve clear space.
+5. Trust: FAQ has honest sourcing and ingredient limitations, but actual photos, product label, supplier/batch details and verified customer reviews are more compelling than generic numbered value claims. Consolidate repetitive claims; no invented testimonials or purity guarantees.
+
+## Selected visual direction
+Botenz-like editorial green/cream sections; Thornfield-like product texture in real context; Mori-like sequential food story; restrained Norther-inspired glass treatment only for purchase controls. Render real materials/photos first, motif as small accent, typography as a deliberate title/subtitle hierarchy, not a repeated badge on each section. Footer can follow the supplied stacked monochrome mark layout. Preserve existing active routes and responsive order functionality; demonstrate a preview before replacing production.
+
+## Competitor research and proposed conversion sequence
+- Bangladesh: [Khaas Food](https://www.khaasfood.com/product/khejur-gur-patali) communicates sourcing/process, packaging and ingredient details; [Prakritik Hat](https://prakritikhat.com/khejurgur/) connects production and material-conscious packaging; [Haramain](https://www.youtube.com/watch?v=Zib4UcWKiJM) evokes seasonal nostalgia. These are brand claims, not independent audits.
+- USA: [Brightland](https://brightland.co/products/the-pantry-trio) connects harvest, packaging, pantry use and curated bundles; [Graza](https://www.graza.co/products/drizzle) explains exactly how the product is used and pairs products. 
+- New Zealand: [Bees & Trees](https://www.beesandtrees.com/pages/bees-and-trees-manuka-honey) describes its traceability system. KUNJABON should develop real batch provenance before making similar claims.
+- [Baymard product-page research](https://baymard.com/research/product-page) supports clear sizing, imagery, availability, delivery costs and accessible purchase controls.
+
+Implemented order: focused seasonal hero and packaging mockup → short origin/heritage photograph with visible truthful caption → three packs with use cases and transparent planned prices/delivery → food-use moment → honest reviews availability → product-first FAQ → three order steps → closing CTA. Retains direct checkout, cart selection and pricing. No fake scarcity, fabricated reviews or unverified purity claims. Actual supplier/product/packaging photographs are still required for launch-quality proof. Payment is not connected and unchanged.
+
+## Documentary image credits
+Source files are Wikimedia Commons JPEG thumbnails, displayed with crop using CSS; bytes are not retouched. The photographs depict historical/cultural reference contexts, not KUNJABON personnel, suppliers or actual products.
+- assets/traditional-garden.jpg: Prokash majumder, [Nargun date palm garden](https://commons.wikimedia.org/wiki/File:Nargun_date_palm_garden.jpg), Thakurgaon, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- assets/traditional-boiling.jpg: NIslamPhoto, [Date palm Jaggery Jessore Bangladesh (DSC00369)](https://commons.wikimedia.org/wiki/File:Date_palm_Jaggery_Jessore_Bangladesh_(DSC00369).jpg), Jashore, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- assets/bhapa-pitha.jpg: ANKAN, [Bhapa Pitha](https://commons.wikimedia.org/wiki/File:Bhapa_Pitha.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
