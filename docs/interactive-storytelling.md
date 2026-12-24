@@ -18,3 +18,8 @@ The landing page has links to a dedicated checkout.html. Product selection passe
 
 ## Owner review changes
 The mobile hamburger was replaced with compact center-aligned tabs. Marketing headings and copy are center-aligned; form labels remain readable. Display the approved launch prices (৳269, ৳499, ৳949) alongside planned ongoing regular prices (৳296, ৳550, ৳1,044). This is approximately 10% savings, not exactly 10%; no additional discount is applied at checkout. The owner confirmed the future regular-price intent and asked for production deployment. No unsupported historical-price claims.
+
+## Navigation refinement
+The complete 10-scene journey is now on `story.html`, including the existing introduction and sequence. The homepage keeps the hero, products, reviews, order and contact information; story scenes no longer lengthen the landing page. Home, Story, Products and Reviews are the four compact navigation tabs; How to Order and Contact are not tabs. These details remain accessible from the relevant page/footer.
+The three page headers use a central emblem between equal-width Bengali and English wordmark columns. Bengali Noto Serif Bengali and English Inter are balanced optically; the existing emblem and brand palette remain unchanged.
+The checkout header uses an accessible circle-arrow back link and no redundant Checkout label. A fixed bottom Place Order button points to the same form via the HTML form attribute; reserved page padding keeps all fields and messages reachable. This remains a preview-only checkout.
