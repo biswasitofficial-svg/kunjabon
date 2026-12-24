@@ -111,3 +111,15 @@ body{background:var(--white);font-size:16px;line-height:1.85}
  .order-section{padding:78px 0}.faq-section{padding-top:78px;padding-bottom:78px}
  .contact-inner h2{font-size:28px}.footer-logo{width:108px;height:100px}
 }
+
+/* Product cards: typographic pack presentation until authentic KUNJABON pack photography is available */
+.pack-display{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;min-height:230px;color:var(--forest);text-align:center;background:radial-gradient(circle at 50% 35%,rgba(255,252,245,.88),transparent 48%)}
+.pack-display:before,.pack-display:after{content:"";position:absolute;width:110px;height:1px;background:rgba(24,61,43,.24);left:50%;transform:translateX(-50%)}
+.pack-display:before{top:26px}.pack-display:after{bottom:25px}
+.pack-weight{font:400 clamp(52px,6vw,76px)/1 var(--serif);letter-spacing:-.06em;color:var(--forest)}
+.pack-unit{font:700 9px var(--sans);letter-spacing:.23em;color:var(--moss);margin-top:8px}
+.pack-display strong{font:600 19px var(--bn-serif);margin-top:19px}
+.pack-display small{font:700 8px var(--sans);letter-spacing:.14em;color:#7d806f;margin-top:8px}
+.product-visual-one .pack-display{background:radial-gradient(circle at 50% 40%,#f7f4e9 0,#e6ead9 70%)}
+.product-visual-two .pack-display{background:radial-gradient(circle at 50% 40%,#fffdf4 0,#dce3d2 72%)}
+.product-visual-three .pack-display{background:radial-gradient(circle at 50% 40%,#fffaf0 0,#e9dfcf 72%)}
