@@ -8,16 +8,13 @@
   <title>KUNJABON — কুঞ্জবন | বাংলার আপন স্বাদ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div class="announcement"><span>প্রথম ধাপে কুমিল্লা শহরে অর্ডার নেওয়া হচ্ছে</span><a href="#order">Order Now <span aria-hidden="true">↗</span></a></div>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="Kunjabon home">
-      
-      <span class="brand-copy"><strong>KUNJABON</strong><small>কুঞ্জবন</small></span>
-    </a>
+    <a class="brand" href="#home" aria-label="KUNJABON কুঞ্জবন home"><img class="brand-logo" src="assets/kunjabon-logo.svg" alt="KUNJABON কুঞ্জবন"></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
     <nav class="main-nav" aria-label="Main navigation">
       <a href="#home">Home</a><a href="#story">Our Story</a><a href="#products">Products</a><a href="#how-to-order">How to Order</a><a href="#contact">Contact</a>
@@ -34,11 +31,11 @@
         <div class="hero-actions"><a class="button" href="#order">Order Now <span>↗</span></a><a class="text-link" href="#products">Explore Products <span>↓</span></a></div>
         <div class="hero-notes"><span>ঐতিহ্যের স্বাদ</span><i></i><span>যত্নসহকারে প্যাকেজিং</span><i></i><span>সহজ অর্ডার</span></div>
       </div>
-      <div class="hero-art" role="img" aria-label="Decorative botanical illustration; actual product photography will be added before launch">
-        <div class="art-sun"></div><div class="art-leaf leaf-one"></div><div class="art-leaf leaf-two"></div><div class="art-leaf leaf-three"></div>
-        <div class="art-ground"></div><div class="art-caption"><span>FROM OUR ROOTS</span><strong>বাংলার আপন স্বাদ</strong></div>
-        <span class="art-stamp">K<br><small>কুঞ্জবন</small></span>
-        <p class="image-note">Replace this artwork with approved real product photography before launch.</p>
+      <div class="hero-art">
+        <img src="https://images.pexels.com/photos/36076226/pexels-photo-36076226.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="বাংলাদেশের গ্রামে খেজুর গাছ থেকে রস সংগ্রহের ঐতিহ্যবাহী দৃশ্য" fetchpriority="high">
+        <div class="hero-photo-shade"></div>
+        <div class="art-caption"><span>WINTER IN RURAL BENGAL</span><strong>খেজুরের গাছ, শীতের সকাল,<br>বাংলার চিরচেনা ঐতিহ্য</strong></div>
+        <span class="photo-credit">Photo: Masudar Rahman · Pexels</span>
       </div>
     </section>
 
@@ -62,8 +59,34 @@
     </section>
 
     <section class="origin section-wrap">
-      <div class="origin-visual"><div class="origin-circle"><span>FROM</span><strong>RAJSHAHI</strong><small>বাংলার ঐতিহ্য</small></div><div class="origin-leaf"></div></div>
+      <div class="origin-visual">
+        <img src="https://images.pexels.com/photos/5364770/pexels-photo-5364770.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="যশোরের সবুজ ধানক্ষেত ও তালগাছের গ্রামীণ দৃশ্য" loading="lazy">
+        <span class="origin-photo-label">JASHORE · BANGLADESH</span>
+      </div>
       <div class="origin-copy"><div class="section-kicker">A TASTE OF TRADITION <span></span></div><h2>রাজশাহীর খেজুরের গুড়</h2><p>খেজুরের গুড় বাংলার শীতকালীন ঐতিহ্য ও ঘরোয়া খাবারের এক পরিচিত স্বাদ। কুঞ্জবনের প্রথম পণ্য সেই পরিচিত স্বাদকে সুন্দরভাবে আপনার কাছে পৌঁছে দেওয়ার একটি উদ্যোগ।</p><p class="small-note">উৎপত্তি ও পণ্যের নির্দিষ্ট বিবরণ সরবরাহকারীর তথ্য যাচাই সাপেক্ষে প্রকাশ করা হবে।</p><a class="button" href="#order">Order Your Pack <span>↗</span></a></div>
+    </section>
+
+    <section class="bengal-landscape section-wrap" aria-labelledby="landscape-title">
+      <div class="landscape-heading">
+        <div class="section-kicker">COLOURS OF OUR LAND <span></span></div>
+        <h2 id="landscape-title">বাংলার মাটির <em>তিনটি চেনা রং</em></h2>
+        <p>খেজুর পাতার সবুজ, ধানক্ষেতের স্নিগ্ধতা আর শীতের সরিষা ফুল—কুঞ্জবনের অনুপ্রেরণা আমাদের চারপাশের এই বাংলাই।</p>
+      </div>
+      <div class="landscape-grid">
+        <figure class="landscape-card landscape-datepalm">
+          <img src="https://images.pexels.com/photos/926641/pexels-photo-926641.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="নারায়ণগঞ্জের খেজুর ও পাম পাতার সবুজ ছায়া" loading="lazy">
+          <figcaption><span>01 / GREEN ROOTS</span><strong>খেজুর পাতার ছায়া</strong></figcaption>
+        </figure>
+        <figure class="landscape-card landscape-rice">
+          <img src="https://images.pexels.com/photos/5364770/pexels-photo-5364770.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="বাংলাদেশের সবুজ ধানক্ষেত" loading="lazy">
+          <figcaption><span>02 / FIELD NOTES</span><strong>ধানক্ষেতের সবুজ</strong></figcaption>
+        </figure>
+        <figure class="landscape-card landscape-mustard">
+          <img src="https://images.pexels.com/photos/30799544/pexels-photo-30799544.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="বাংলাদেশের শীতের সরিষা ফুলের হলুদ ক্ষেত" loading="lazy">
+          <figcaption><span>03 / WINTER GOLD</span><strong>সরিষা ফুলের হলুদ</strong></figcaption>
+        </figure>
+      </div>
+      <p class="landscape-credit">Landscape photography: Pexels contributors — Masudar Rahman, Adreyat Hasan and Hedaetul Islam.</p>
     </section>
 
     <section class="why-section">
@@ -93,7 +116,7 @@
     <section class="contact-section" id="contact"><div class="section-wrap contact-inner"><div><div class="section-kicker">WE ARE HERE TO HELP <span></span></div><h2>কোনো প্রশ্ন আছে?<br><em>আমরা কথা বলতে প্রস্তুত।</em></h2><p>পণ্য, অর্ডার বা পেমেন্ট সম্পর্কে জানতে আমাদের সঙ্গে যোগাযোগ করুন।</p></div><div class="contact-action"><span class="whatsapp-icon">W</span><div><strong>WhatsApp Support</strong><small>WhatsApp number will be configured before launch.</small></div><a class="button button-light" href="#order">Order Online <span>↗</span></a></div></div></section>
   </main>
 
-  <footer class="site-footer"><div class="footer-main"><a class="brand brand-footer" href="#home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span><span class="brand-copy"><strong>KUNJABON</strong><small>কুঞ্জবন</small></span></a><p>বাংলার শেকড়ে, আপনার আপন স্বাদে।</p><div class="footer-links"><a href="#story">About KUNJABON</a><a href="#contact">Contact</a><a href="#order">Order Policy</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> KUNJABON. All rights reserved.</span><span>Rooted in Nature. Made with Care.</span></div></footer>
+  <footer class="site-footer"><div class="footer-main"><a class="brand brand-footer" href="#home" aria-label="KUNJABON home"><img class="footer-logo" src="assets/kunjabon-logo.svg" alt="KUNJABON কুঞ্জবন"></a><p>বাংলার শেকড়ে, আপনার আপন স্বাদে।</p><div class="footer-links"><a href="#story">About KUNJABON</a><a href="#contact">Contact</a><a href="#order">Order Policy</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> KUNJABON. All rights reserved.</span><span>Rooted in Nature. Made with Care.</span></div></footer>
   <script src="script.js"></script>
 </body>
 </html>
