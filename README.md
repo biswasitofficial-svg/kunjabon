@@ -43,3 +43,16 @@
 10. Advertising launch plan
 11. Sales and profit monitoring
 12. GitHub release and handover
+
+
+## Deploy on Vercel
+
+This repository is a static HTML/CSS/JavaScript site and is prepared for Vercel:
+- Framework Preset: Other
+- Root Directory: `./`
+- Build Command: leave empty
+- Output Directory: `./`
+- Install Command: leave empty
+- Configuration: `vercel.json`
+
+Import `biswasitofficial-svg/kunjabon` at https://vercel.com/new and deploy the `main` branch. Vercel will provide a live `.vercel.app` URL and automatic deployments for later commits. The project is not live until the repository is connected to a Vercel account and the first deployment succeeds.
