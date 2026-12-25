@@ -51,8 +51,8 @@
 This repository is a static HTML/CSS/JavaScript site and is prepared for Vercel:
 - Framework Preset: Other
 - Root Directory: `./`
-- Build Command: leave empty
-- Output Directory: `./`
+- Build Command: `node scripts/build-static.cjs` (set in vercel.json)
+- Output Directory: `dist` (customer-facing allowlist only)
 - Install Command: leave empty
 - Configuration: `vercel.json`
 
