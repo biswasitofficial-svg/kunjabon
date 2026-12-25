@@ -63,3 +63,13 @@ Do not offer free shipping or extra physical product until actual contribution e
 5. Collect real customer reviews and complaint-resolution evidence following fulfilled pilot orders. Track conversion and contribution margin; improve based on observed customer behavior.
 
 A 10/10 website is not a promise of guaranteed purchases: it requires persuasive communication, demonstrable product quality, reliable fulfillment, and measurable customer trust.
+
+
+## 6. Offer placement and basket-value opportunities
+The Family Pack offer now sits between the brand introduction and product catalog on the home page, and above the pack selector on the Products page. The existing mobile carousel still centers the 1kg pack. The offer leads into a preselected 2kg checkout preview. Three free Bengali recipe cards are available on a dedicated internal page; they are not a buyer-exclusive or paid gift. The product-return policy is still a transparent prelaunch requirement.
+
+**Potential basket-value experiments (not implemented, not approved new SKUs):**
+- Optional 500g add-on for gifting or sharing, using the existing pack. If added to a 2kg order at current planned prices the estimated total is ৳1,268 including one delivery charge, subject to courier weight pricing.
+- Larger household combination: one 2kg and one 1kg pack, estimated total ৳1,498 including one delivery charge. Test demand and shipping economics before promoting.
+- Future seasonal pitha bundles: rice flour or rice products, coconut, chira or similar complementary ingredients. Do not list as products until reliable suppliers, quality, shelf life, packaging, price, actual shipping and contribution have been verified.
+- At live checkout, show a single optional add-on with the updated total, no pre-ticked extras, fake scarcity or automatic cart additions. Track attach rate, average delivered order value and contribution per order; compare against a pilot baseline.
