@@ -11,6 +11,18 @@
     if (status) status.textContent = value === 'all' ? 'সব সংগ্রহ দেখানো হচ্ছে।' : filters.find(button => button.dataset.filter === value).textContent.trim() + ' দেখানো হচ্ছে।';
   };
   bar.hidden = false;
-  filters.forEach(button => button.addEventListener('click', () => apply(button.dataset.filter)));
+  const header = document.querySelector('.site-header');
+  if (header && 'ResizeObserver' in window) {
+    const measureHeader = () => document.documentElement.style.setProperty('--catalog-header-height', header.getBoundingClientRect().height + 'px');
+    new ResizeObserver(measureHeader).observe(header);
+    measureHeader();
+  }
+  filters.forEach(button => button.addEventListener('click', () => {
+    apply(button.dataset.filter);
+    if (bar.scrollWidth > bar.clientWidth) {
+      const left = button.getBoundingClientRect().left - bar.getBoundingClientRect().left + bar.scrollLeft - (bar.clientWidth - button.offsetWidth) / 2;
+      bar.scrollTo({left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    }
+  }));
   apply('all');
 })();
