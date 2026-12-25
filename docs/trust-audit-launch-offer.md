@@ -73,3 +73,16 @@ The Family Pack offer now sits between the brand introduction and product catalo
 - Larger household combination: one 2kg and one 1kg pack, estimated total ৳1,498 including one delivery charge. Test demand and shipping economics before promoting.
 - Future seasonal pitha bundles: rice flour or rice products, coconut, chira or similar complementary ingredients. Do not list as products until reliable suppliers, quality, shelf life, packaging, price, actual shipping and contribution have been verified.
 - At live checkout, show a single optional add-on with the updated total, no pre-ticked extras, fake scarcity or automatic cart additions. Track attach rate, average delivered order value and contribution per order; compare against a pilot baseline.
+
+
+### 250g first-taste pack (pricing proposal, 25 December)
+Owner clarified packaging costs the same per 250g, 500g and 1kg packet. Model the existing ৳30 packaging ceiling as a fixed ৳30 per pack pending confirmation of actual costs.
+
+- Gur cost: 0.25 × ৳350 = ৳87.50; direct packed cost ৳117.50.
+- Expected product/packaging cost using the existing 98% recoverable-unit model: ৳117.50 / 0.98 = ৳119.90.
+- Recommended planned standard price: **৳169** (৳676/kg). One standalone pack plus planned ৳50 delivery totals ৳219. Approximately ৳49.10 remains before acquisition, labor, fees, return freight, overhead and tax.
+- Optional existing-order add-on pilot: **৳159**, provided actual courier weight and packaging costs still make the order profitable; approximately ৳39.10 remains before those costs. It must be optional and never automatically selected.
+- The price ladder stays consistent: 250g ৳169, 500g ৳269, 1kg ৳499, 2kg ৳949. Smaller packs have higher unit prices because the per-packet packaging cost is fixed. Keep the 2kg family pack prominent.
+- Under the owner's clarified packaging assumption the 500g base cost is ৳205, and estimated recoverable-unit cost is ৳209.18. Remainder at ৳269 is ৳59.82 before other costs; the old ৳15 packaging estimate should no longer be used for decisions unless actual quotations support it.
+- If only 90% of dispatched 250g units are saleable, the expected direct packed cost becomes ৳130.56, leaving ৳38.44 at the standard price. This is a conservative sensitivity check.
+- Do not activate a new SKU, checkout price, product image or inventory until the owner confirms the price, exact packaging, labeling, and availability.
