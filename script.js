@@ -64,6 +64,8 @@ if(stickyBuy)stickyBuy.addEventListener("click",()=>{
 const checkoutDialog=document.querySelector("#payment-dialog");
 let method="";
 if(checkoutForm){
+  const previewSubmit=document.querySelector("[data-preview-submit]");
+  if(previewSubmit)previewSubmit.disabled=false;
   const params=new URLSearchParams(location.search);
   const initial=params.get("product");
   if(isProduct(initial)&&!cart[initial]){
