@@ -1,0 +1,11 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const dist = path.join(root, 'dist');
+const publicFiles = ['index.html','products.html','story.html','recipes.html','checkout.html','fonts.css','styles.css','story.css','script.js','journey.js'];
+const publicAssets = ['botanical-grove.svg','brand-pattern.svg','kunjabon-icon.svg','kunjabon-logo.svg','story-01-harvest.svg','story-02-pour.svg','story-03-boil.svg','story-04-set.svg','story-05-pack.svg','story-06-hub.svg','story-07-deliver.svg','story-08-display.svg','story-09-home.svg','story-10-pitha.svg'];
+fs.rmSync(dist,{recursive:true,force:true});
+fs.mkdirSync(path.join(dist,'assets','fonts'),{recursive:true});
+const fonts = ["dm-serif-display-LICENSE.txt", "dm-serif-display-latin-400-normal.woff2", "dm-serif-display-latin-ext-400-normal.woff2", "inter-LICENSE.txt", "inter-latin-ext-wght-normal.woff2", "inter-latin-wght-normal.woff2", "noto-sans-bengali-LICENSE.txt", "noto-sans-bengali-bengali-wght-normal.woff2", "noto-sans-bengali-latin-ext-wght-normal.woff2", "noto-sans-bengali-latin-wght-normal.woff2", "noto-serif-bengali-LICENSE.txt", "noto-serif-bengali-bengali-wght-normal.woff2", "noto-serif-bengali-latin-ext-wght-normal.woff2", "noto-serif-bengali-latin-wght-normal.woff2"];
+for(const file of [...publicFiles,...publicAssets.map(file=>'assets/'+file),...fonts.map(file=>'assets/fonts/'+file)])fs.copyFileSync(path.join(root,file),path.join(dist,file));
+console.log('Published only '+(publicFiles.length+publicAssets.length+fonts.length)+' public site files. Repository documentation, tests and configuration excluded.');
