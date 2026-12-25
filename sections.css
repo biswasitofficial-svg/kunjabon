@@ -135,8 +135,7 @@
  .catalog-filter{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:8px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#81906f transparent;-webkit-overflow-scrolling:touch;padding:3px 0 7px}
  .catalog-filter button{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;border-radius:22px;min-height:44px}
  .catalog-filter button:focus-visible{outline-offset:-3px}
- .catalog-grid.swipe-products{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,82%);grid-template-columns:none;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:3px 3px 10px;overscroll-behavior-x:contain}
- .catalog-grid.swipe-products>.catalog-product{scroll-snap-align:start;min-width:0;height:100%}
- .catalog-grid.swipe-products>.catalog-product:only-child{width:100%;grid-column:span 1}
- .catalog-grid.swipe-products:has(>.catalog-product:only-child){grid-auto-columns:100%}
+ .catalog-grid.swipe-products{display:flex;flex-wrap:nowrap;align-items:stretch;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;-webkit-overflow-scrolling:touch;padding:3px 3px 10px;overscroll-behavior-x:contain}
+ .catalog-grid.swipe-products>.catalog-product{scroll-snap-align:start;min-width:0;flex:0 0 82%}
+ .catalog-grid.swipe-products>.catalog-product:only-child{flex-basis:100%}
 }
