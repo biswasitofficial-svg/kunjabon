@@ -414,3 +414,9 @@ body{font-weight:500;color:#183d2b}
 .recipe-card ul,.recipe-card ol{padding-left:22px;margin:6px 0}
 @media(max-width:700px){.family-offer{grid-template-columns:1fr;gap:20px;padding-inline:18px}.family-offer h2{font-size:31px}.family-offer-price{padding:20px}.family-offer-price .family-total dd{font-size:34px}.recipe-page{padding-inline:18px}.recipe-card{padding:18px}}
 @media print{.recipe-page .recipe-back,.recipe-page .recipe-actions,.skip-link{display:none}.recipe-page{max-width:none;padding:0}.recipe-card{break-inside:avoid;background:white;border-color:#888}}
+
+/* Launch audit: readable labels, unobstructed hero, and truthful mockup provenance. */
+.eyebrow,.section-kicker,.trust-strip b,.why-grid article>span,.steps-grid li>b,.steps-grid li>div>span,.contact-action>div>small{color:#40533b}
+.hero-concept-label{position:absolute;z-index:5;top:14px;left:14px;max-width:calc(100% - 28px);margin:0;padding:7px 12px;background:#f7f3e7;color:#183D2B;border:1px solid #183D2B33;border-radius:6px;font:600 12px/1.45 var(--bn)}
+.mobile-buybar[hidden]{display:none!important}
+@media(max-width:700px){.landing-page .hero-copy .eyebrow{font-size:10px}.hero-concept-label{font-size:12px;top:10px;left:10px}.landing-page .hero-description{font-weight:500}}

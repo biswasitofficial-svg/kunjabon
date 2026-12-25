@@ -30,7 +30,7 @@ function renderCart(){
   setText("#cart-count",String(count));
   setText("#sticky-product-label",count?count+" pack"+(count===1?"":"s")+" in your cart":"Choose your pack");
   setText("#sticky-product-price",count?money(subtotal)+" · Checkout":"Checkout");
-  if(stickyBuy)stickyBuy.setAttribute("aria-label",count?"Checkout with "+count+" packs":"Open checkout");
+  if(stickyBuy)updateBuybar();
   setText("#subtotal",money(subtotal));
   setText("#delivery-charge",money(count?deliveryCharge:0));
   setText("#total",money(total));
@@ -48,6 +48,7 @@ function renderCart(){
   document.querySelectorAll(".select-product[data-product]").forEach(button=>{
     const count=cart[button.dataset.product]||0;
     button.textContent=count?"Added ("+count+") · Add more":"Add to Cart +";
+    button.setAttribute("aria-label",button.textContent+" · "+products[button.dataset.product].label);
   });
 }
 const cartNotice=document.querySelector("#cart-notice");
@@ -58,6 +59,13 @@ document.querySelectorAll(".select-product[data-product]").forEach(button=>{
     if(cartNotice)cartNotice.textContent=products[key].label+" added to cart.";
   });
 });
+function updateBuybar(){
+  const bar=stickyBuy?.closest(".mobile-buybar");
+  if(!bar)return;
+  const hero=document.querySelector(".landing-page #home");
+  if(hero)bar.hidden=hero.getBoundingClientRect().bottom>0;
+}
+if(stickyBuy){window.addEventListener("scroll",updateBuybar,{passive:true});window.addEventListener("resize",updateBuybar);}
 if(stickyBuy)stickyBuy.addEventListener("click",()=>{
   window.location.href="checkout.html";
 });
