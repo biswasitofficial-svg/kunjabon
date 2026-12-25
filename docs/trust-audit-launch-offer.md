@@ -1,0 +1,65 @@
+# KUNJABON — Trust, website audit & initial launch offer
+
+**Date:** 25 December 2026  
+**Status:** Working proposal; no live offer, payment or order has been activated.  
+**Review branch:** `improve/trust-ux-audit-20261225`
+
+## 1. Brand direction
+KUNJABON is an accessible-premium Bengali consumer brand built on nature, tradition, and care. Its first collection is Rajshahi-origin date-palm patali gur, with a proposed Cumilla pilot. Keep the approved emblem, bilingual identity, forest/moss green, cream and chocolate-brown palette. Do not constrain the long-term brand to gur alone.
+
+## 2. Preliminary audit
+**Original code-based maturity rating: 6.5/10** (editorial assessment, not a Lighthouse measurement or a formal AI-content classifier).
+
+| Dimension | Assessment |
+|---|---|
+| Brand consistency | 8/10 — distinctive palette and Bengali provenance |
+| Originality and copy | 6/10 — duplicated numbered trust claims, generic adjectives, excessive decorative treatments |
+| Shopping experience | 7/10 — functioning local cart and clear packs; real orders not activated |
+| Accessibility and mobile | 6/10 — responsive layout and native FAQ; small controls, missing main headings on subpages |
+| Trust and conversion | 5/10 — conceptual product pictures, inactive contact and order workflow |
+| SEO and technical readiness | 7/10 (static review only) — meta descriptions, static hosting, basic headers; live metrics unverified |
+
+AI-like design signals do not prove AI authorship. The goal is to replace generic presentation with verifiable information and authentic brand detail rather than merely removing visual effects.
+
+### Changes committed to the review branch
+- More specific product and origin copy; retain the approved logo and brand colors.
+- Transparent planned prices instead of retrospective discount framing.
+- Clear pilot and prelaunch language; reviews remain honestly empty.
+- Checkout preview does not solicit or transmit personal customer data; real payment remains disabled.
+- Unique page descriptions, one primary heading on each page, skip navigation, visible focus, larger mobile carousel targets, more legible body copy, and restrained motion.
+- Eight cart logic checks passed, including exact totals, quantity limit, removal and invalid keys. Static internal link and duplicate-ID checks passed. No complete live-browser, Lighthouse, device or production-order test was run. Main was not changed.
+
+## 3. Proposed launch offer
+Inspired by value-based offer design: increase credible value, reduce uncertainty, and make comparing the right pack easy.
+
+**Hero offer (proposed public copy after launch approval):**
+> পরিবারের পিঠা-পায়েসের জন্য কুঞ্জবনের ২ কেজি পাটালি গুড়। পণ্যের সম্ভাব্য মূল্য ৳৯৪৯; পরিকল্পিত ডেলিভারি/COD ৳৫০ সহ মোট ৳৯৯৯।
+
+| Pack | Product price | Planned delivery/COD | Planned total |
+|---|---:|---:|---:|
+| First taste, 500g | ৳269 | ৳50 | ৳319 |
+| Home pack, 1kg | ৳499 | ৳50 | ৳549 |
+| Family pack, 2kg | ৳949 | ৳50 | ৳999 |
+
+The family pack costs ৳49 less than two individual 1kg packs in a single order under the same delivery assumptions. Lead with the family pack for households, while preserving the smaller first-taste option.
+
+**Proposed bonus:** Three digital recipe cards (pitha, payesh and chira with gur). Create and verify the materials before claiming they are included.
+**Proposed risk reducer:** A written, evidence-based wrong/damaged item replacement or refund process. Do not advertise a guarantee until handling, courier costs, eligibility, and terms are confirmed.
+**Proposed payment:** COD after operational activation. Do not request money while payment accounts and order handling are not configured.
+**Do not use:** false scarcity, fake reviews, undisclosed fees, unproven purity claims, or invented historical prices.
+
+## 4. Pilot economics
+Use the assumptions and return-recovery model documented in `pricing-unit-economics.md`. At the proposed pilot price, the 2kg pack leaves approximately ৳173.49 after expected product/packaging cost, before seller-paid freight, advertising, labor, fees, replacement/refund costs, overhead and tax. The ৳50 delivery charge is separate and must be checked against actual courier and COD fees.
+
+**Sensitivity:** If all undelivered items become unsellable, and only 90 of 100 first-attempt deliveries produce sales, expected product/packaging cost per successful 2kg sale is ৳760 / 0.90 = ৳844.44. Before other costs the remainder falls to ৳104.56. This is a sensitivity scenario, not a forecast.
+
+Do not offer free shipping or extra physical product until actual contribution economics support it. Pilot 30–50 dispatches and review acquisition cost per delivered order, gross contribution, return handling, delivery time, complaints, repeat purchases and review rate.
+
+## 5. Path toward 10/10 trust in Bangladesh
+1. Verify supplier/source, ingredients, actual pack weight, batch/pack and storage details; confirm applicable labelling and food-safety requirements. Use real photographs and never imply AI/mockup photos are the actual product.
+2. Confirm business contact, service area, courier/COD rates, delivery times and published damage/return policy.
+3. Build server-side order storage, validated pricing, inventory, restricted admin access, order status and payment verification. Keep sensitive information out of public files. Secure production configuration.
+4. Run mobile/desktop checkout, accessibility, performance and SEO tests with a private test environment, without sharing a deployment link.
+5. Collect real customer reviews and complaint-resolution evidence following fulfilled pilot orders. Track conversion and contribution margin; improve based on observed customer behavior.
+
+A 10/10 website is not a promise of guaranteed purchases: it requires persuasive communication, demonstrable product quality, reliable fulfillment, and measurable customer trust.
