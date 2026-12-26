@@ -255,3 +255,85 @@
 .catalog-group .section-heading>div:last-child p{margin:0 auto 8px;text-align:center}
 .landing-page .section-heading>div:last-child{max-width:680px;margin-inline:auto}
 @media(max-width:700px){.landing-page .section-heading>p{margin-top:4px}}
+
+/* Customer-facing polish: quick collections, a concise offer, and an instant help panel. */
+.quick-collections{padding-block:30px;background:#e5ecdc}
+.quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.quick-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:18px 8px;background:#fffdf8;border:1px solid #b9c6ae;border-radius:12px;color:#183d2b}
+.quick-tile:hover{border-color:#183d2b;background:#f2e9d8}
+.quick-tile .quick-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#e5ecdc;color:#183d2b;font:700 23px/1 Georgia,serif}
+.quick-tile strong{font:700 17px/1.5 var(--bn)}
+.quick-tile small{font:600 10px/1.4 var(--sans);color:#40533b}
+.shelf-note{font-size:13px;color:#40533b;text-align:center;margin:0 0 13px}
+.shelf-price{font:700 17px/1.7 var(--bn);color:#183d2b}
+.home-page .trust-lead .real-photo img{aspect-ratio:4/3;object-fit:cover;object-position:50% 38%}
+.home-page .trust-evidence dt,.home-page .trust-evidence dt span{font-size:17px;line-height:1.6}
+.home-page .faq-section .faq-list{max-width:760px}
+.ask-question{max-width:760px;margin:28px auto 0;padding:24px;border:1px solid #b9c6ae;border-radius:14px;background:#e5ecdc;text-align:left}
+.ask-question .section-kicker{color:#40533b;margin:0}
+.ask-question h3{font:700 24px/1.5 var(--bn);margin:6px 0 16px;color:#183d2b}
+.ask-field{display:flex;gap:8px;align-items:stretch}
+.ask-field input{flex:1;min-width:0;width:100%;border:1px solid #647b45;background:#fffdf8;color:#183d2b;border-radius:8px;padding:10px 12px;min-height:48px;font:500 15px/1.6 var(--bn)}
+.ask-field .button{border-radius:8px;min-height:48px;font-family:var(--bn);font-size:14px;white-space:nowrap}
+.ask-suggestions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.ask-suggestions button{border:1px solid #647b45;background:#fffdf8;color:#183d2b;border-radius:99px;padding:6px 14px;min-height:36px;cursor:pointer;font:600 13px/1.5 var(--bn)}
+.ask-suggestions button:hover{background:#f2e9d8}
+.ask-answer{margin-top:16px;border-top:1px solid #b9c6ae;padding-top:13px;color:#183d2b}
+.ask-answer[hidden]{display:none}
+.ask-answer article{padding:12px 0;border-bottom:1px solid #b9c6ae}
+.ask-answer article:last-child{border:0;padding-bottom:0}
+.ask-answer strong{font:700 17px/1.5 var(--bn)}
+.ask-answer p{font:500 15px/1.9 var(--bn);margin:4px 0 8px}
+.ask-answer .text-link{font-family:var(--bn)}
+.compact-process,.recipe-callout{padding-block:clamp(28px,4vw,54px);text-align:center}
+.compact-process h2,.recipe-callout h2{font:700 clamp(27px,3.5vw,42px)/1.5 var(--bn);color:#183d2b;margin:8px 0 20px}
+.recipe-callout p{max-width:650px;margin-inline:auto;color:#40533b}
+.recipe-callout .button{margin-top:8px}
+.concept-next{align-self:center;padding:20px 0}
+.checkout-page .checkout-actionbar .form-submit{display:flex;align-items:center;justify-content:center}
+.checkout-page .form-disclaimer{font-size:14px;color:#40533b;margin:12px 0 0}
+@media(max-width:700px){
+ .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .quick-tile{padding:10px 6px}
+ .quick-tile .quick-icon{width:35px;height:35px;font-size:20px}
+ .quick-tile strong{font-size:16px}
+ .quick-collections{padding-block:24px}
+ .ask-question{padding:16px}
+ .ask-question h3{font-size:22px}
+ .ask-field .button{padding-inline:12px;gap:5px}
+ .ask-field input{font-size:14px}
+}
+
+/* Competitor-inspired utility, not a copied visual design. */
+.catalog-search{display:flex;gap:8px;max-width:620px;margin:0 auto 12px;align-items:stretch}
+.catalog-search input{width:100%;min-width:0;border:1px solid #647b45;border-radius:10px;padding:10px 14px;background:#fffdf8;color:#183d2b;min-height:46px;font:500 15px/1.5 var(--bn)}
+.catalog-search .button{padding:10px 16px;white-space:nowrap;border-radius:10px;font-family:var(--bn);font-size:14px}
+.home-search{margin-bottom:26px}
+.catalog-empty{padding-block:45px;text-align:center}
+.catalog-empty[hidden],.catalog-product[hidden]{display:none!important}
+.catalog-grid[data-match-count="1"]{max-width:540px}
+.catalog-grid[data-match-count="2"]{max-width:850px}
+.offer-saving{display:inline-block;background:#183d2b;color:#fffdf8;border-radius:6px;padding:4px 12px;font:700 14px/1.5 var(--bn);margin:3px 0}
+.offer-condition{display:block;font-size:12px;line-height:1.7;margin-top:4px;color:#40533b}
+.offer-recipe{display:inline-block;margin:12px 0 0 14px}
+.product-quick-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px auto 0;max-width:820px;text-align:center}
+.product-quick-facts>div{border:1px solid #b9c6ae;background:#fffdf8;border-radius:8px;padding:12px}
+.product-quick-facts dt{font:700 13px var(--bn);color:#40533b}
+.product-quick-facts dd{margin:4px 0 0;font:650 14px/1.6 var(--bn);color:#183d2b}
+.unit-note{font:600 11px/1.3 var(--sans);color:#40533b;display:block;margin-top:4px}
+.gift-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:850px;margin:0 auto 28px}
+.gift-choices a{display:flex;flex-direction:column;gap:6px;background:#fffdf8;color:#183d2b;border:1px solid #b9c6ae;padding:18px;border-radius:10px;text-align:center}
+.gift-choices strong{font:700 18px/1.5 var(--bn)}
+.gift-choices span{font:500 14px/1.6 var(--bn);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){
+ .catalog-search{margin-bottom:8px}
+ .catalog-search input{min-height:44px;font-size:14px}
+ .home-search{margin-bottom:20px}
+ .catalog-grid.swipe-products[data-match-count="1"]>.catalog-product:not([hidden]){flex-basis:100%}
+ .product-quick-facts{grid-template-columns:1fr;gap:5px;text-align:left;margin-top:16px}
+ .product-quick-facts>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px}
+ .product-quick-facts dd{margin:0;text-align:right;font-size:13px}
+ .gift-choices a{padding:12px 7px}
+ .gift-choices span{font-size:12px}
+ .offer-recipe{display:block;margin:12px auto 0;width:fit-content}
+}

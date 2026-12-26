@@ -31,5 +31,10 @@
     }
   ],
   "buildCommand": "node scripts/build-static.cjs",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": {
+      "review/production-polish-20261226": false
+    }
+  }
 }
