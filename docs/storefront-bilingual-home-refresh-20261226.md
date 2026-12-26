@@ -1,0 +1,9 @@
+# Storefront refresh — 26 December 2026
+- Front-end only, no backend, account, order submission, payment or messaging activation.
+- Four navigation destinations across the storefront: Home, Products, Inbox, and Story. Inbox contains the cart, an explicitly unavailable live-message panel with FAQ help, and settings.
+- Settings stores Bengali/English language choice, reduced motion, and simplified background preferences locally in the browser. Default Bengali. Product URLs and original logo are unchanged.
+- Homepage: three-slide new/upcoming/proposed-offer carousel with previous/next/dots/play/pause controls and respect for reduced motion. Distinct food, clothing, craft, gift, new heritage, family offer, seasonal recipe promotion, story, trust, brand identity and FAQ/interaction chapters. No fabricated promotions or claims of stock.
+- Compact product card body with name, short factual description, proposed price and concise detail link; retain licensing attribution where applicable. The 19-page compact-card design pass measured an average 308px lower region before vs 134px after, with unchanged catalog image dimensions at four screen widths; final bilingual refresh adds two pages.
+- Original soft vector heritage-mist illustration, frosted surfaces and subtle blur. The mobile top header deliberately does not use backdrop-filter because it would trap the bottom fixed navigation. Mobile bottom bar has its own blur. No blur on products, text or actual product imagery.
+- English content uses a local curated translation dictionary rather than external translation calls; FAQ answers and cart/search interactions also follow the language preference. Existing Bengali/English search aliases are preserved.
+- All prices and imagery remain clearly proposed/conceptual where applicable. Real heritage photographs retain attribution.

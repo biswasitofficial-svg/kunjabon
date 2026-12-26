@@ -26,7 +26,7 @@
       count+=matching;
     }
     if(empty)empty.hidden=count!==0;
-    if(status)status.textContent=count?count+'টি মিল পাওয়া গেছে।':'কোনো মিল পাওয়া যায়নি।';
+    if(status)status.textContent=window.KunjabonLocale?.isEnglish()?(count?count+' matching products.':'No matching products.'):count?count+'টি মিল পাওয়া গেছে।':'কোনো মিল পাওয়া যায়নি।';
   };
   function setCategory(value){category=filters.some(b=>b.dataset.filter===value)?value:'all';apply();}
   bar.hidden=false;
@@ -42,7 +42,7 @@
     setCategory(button.dataset.filter);
     if(bar.scrollWidth>bar.clientWidth){
       const left=button.getBoundingClientRect().left-bar.getBoundingClientRect().left+bar.scrollLeft-(bar.clientWidth-button.offsetWidth)/2;
-      bar.scrollTo({left,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+      bar.scrollTo({left,behavior:(matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='reduce')?'instant':'smooth'});
     }
   }));
   apply();

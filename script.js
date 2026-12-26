@@ -1,7 +1,8 @@
+const L=window.KunjabonLocale; const say=(bn,en)=>L?.choose(bn,en)??bn;
 const products=Object.freeze({
-  "500g":{label:"Patali Gur · 500g",price:269,weight:"500 g"},
-  "1kg":{label:"Patali Gur · 1kg",price:499,weight:"1 kg"},
-  "2kg":{label:"Family Pack · 2kg",price:949,weight:"2 kg"}
+  "500g":{label:say("পাটালি গুড় · ৫০০ গ্রাম","Patali Gur · 500 g"),price:269,weight:"500 g"},
+  "1kg":{label:say("পাটালি গুড় · ১ কেজি","Patali Gur · 1 kg"),price:499,weight:"1 kg"},
+  "2kg":{label:say("পারিবারিক প্যাক · ২ কেজি","Family Pack · 2 kg"),price:949,weight:"2 kg"}
 });
 const deliveryCharge=50;
 const CART_KEY="kunjabon.cart.v1";
@@ -26,7 +27,8 @@ const checkoutForm=document.querySelector("#cart-panel");
 function renderCart(){
   const {count,subtotal,total}=cartTotals();
   setText("#cart-count",String(count));
-  document.querySelectorAll("[data-nav-count]").forEach(node=>{node.hidden=!count;node.textContent=String(count);node.closest("a")?.setAttribute("aria-label",count?"Cart, "+count+" packs":"Your cart");});
+  document.querySelectorAll("[data-inbox-count]").forEach(node=>{node.textContent=String(count);node.setAttribute("aria-label",say("কার্টে "+count+" প্যাক",count+" packs in cart"));});
+  document.querySelectorAll("[data-nav-count]").forEach(node=>{node.hidden=!count;node.textContent=String(count);node.closest("a")?.setAttribute("aria-label",count?say("কার্টে "+count+" প্যাক","Cart, "+count+" packs"):say("আপনার কার্ট","Your cart"));});
   setText("#subtotal",money(subtotal));
   setText("#delivery-charge",money(count?deliveryCharge:0));
   setText("#total",money(total));
@@ -42,7 +44,7 @@ function renderCart(){
   });
   document.querySelectorAll(".select-product[data-product]").forEach(button=>{
     const count=cart[button.dataset.product]||0;
-    button.textContent=count?"Added ("+count+") · Add more":"Add to Cart +";
+    button.textContent=count?say("যোগ হয়েছে ("+count+") · আরও রাখুন","Added ("+count+") · Add more"):say("কার্টে রাখুন +","Add to Cart +");
     button.setAttribute("aria-label",button.textContent+" · "+products[button.dataset.product].label);
   });
 }
@@ -51,7 +53,7 @@ document.querySelectorAll(".select-product[data-product]").forEach(button=>{
   button.addEventListener("click",event=>{
     const key=button.dataset.product;if(!isProduct(key))return;
     event.preventDefault();setQuantity(key,(cart[key]||0)+1);
-    if(cartNotice)cartNotice.textContent=products[key].label+" added to cart.";
+    if(cartNotice)cartNotice.textContent=products[key].label+say(" কার্টে যোগ হয়েছে।"," added to cart.");
   });
 });
 if(checkoutForm){
@@ -78,7 +80,7 @@ for(const track of document.querySelectorAll("[data-product-carousel]")){
   const mobile=window.matchMedia("(max-width: 700px)");
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
   function leftFor(index){const a=cards[index].getBoundingClientRect(),b=track.getBoundingClientRect();return track.scrollLeft+a.left-b.left-(b.width-a.width)/2;}
-  function select(index,smooth=false){if(!mobile.matches||!cards[index])return;track.scrollTo({left:leftFor(index),behavior:smooth&&!reduced.matches?"smooth":"auto"});dots.forEach((dot,i)=>{if(i===index)dot.setAttribute("aria-current","true");else dot.removeAttribute("aria-current");});}
+  function select(index,smooth=false){if(!mobile.matches||!cards[index])return;track.scrollTo({left:leftFor(index),behavior:smooth&&!reduced.matches&&document.documentElement.dataset.motion!=="reduce"?"smooth":"auto"});dots.forEach((dot,i)=>{if(i===index)dot.setAttribute("aria-current","true");else dot.removeAttribute("aria-current");});}
   let pending=false;
   track.addEventListener("scroll",()=>{if(pending||!mobile.matches)return;pending=true;requestAnimationFrame(()=>{pending=false;let best=0,distance=Infinity;cards.forEach((card,i)=>{const d=Math.abs(leftFor(i)-track.scrollLeft);if(d<distance){best=i;distance=d;}});dots.forEach((dot,i)=>{if(i===best)dot.setAttribute("aria-current","true");else dot.removeAttribute("aria-current");});});},{passive:true});
   dots.forEach((dot,i)=>dot.addEventListener("click",()=>select(i,true)));
