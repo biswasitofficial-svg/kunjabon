@@ -86,3 +86,5 @@ for(const track of document.querySelectorAll("[data-product-carousel]")){
   dots.forEach((dot,i)=>dot.addEventListener("click",()=>select(i,true)));
   requestAnimationFrame(()=>select(1));mobile.addEventListener?.("change",()=>select(1));
 }
+
+document.querySelectorAll('[data-page-back]').forEach(link=>link.addEventListener('click',event=>{try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){event.preventDefault();history.back();}}catch{}}));

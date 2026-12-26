@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" fill="none">
-<defs><filter id="mist"><feGaussianBlur stdDeviation="1.5"/></filter><radialGradient id="a"><stop stop-color="#a9b88a" stop-opacity=".28"/><stop offset="1" stop-color="#a9b88a" stop-opacity="0"/></radialGradient><radialGradient id="b"><stop stop-color="#cba66c" stop-opacity=".22"/><stop offset="1" stop-color="#cba66c" stop-opacity="0"/></radialGradient></defs>
-<ellipse cx="565" cy="135" rx="190" ry="130" fill="url(#a)"/><ellipse cx="160" cy="345" rx="155" ry="132" fill="url(#b)"/>
-<g filter="url(#mist)" stroke="#647b45" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" opacity=".21">
- <g transform="translate(540 15) rotate(19)"><path d="M82 252Q-10 125 88 0M75 201Q23 181 13 132Q53 118 65 164M68 151Q124 135 134 89Q82 87 69 126M68 103Q17 84 28 37Q60 42 71 83M77 62Q115 49 119 14Q91 16 78 49"/><path d="M82 252Q142 193 154 159M101 225Q145 229 168 204Q137 183 113 212"/></g>
- <g transform="translate(32 280) rotate(-12)"><circle cx="65" cy="61" r="56"/><circle cx="65" cy="61" r="42"/><circle cx="65" cy="61" r="27"/><path d="M65 5v29m0 54v29M9 61h29m54 0h29M25 21l21 20m38 38 20 22M105 21L84 42M46 79l-21 22"/><path d="M65 34l11 17 16 10-16 11-11 16-11-16-16-11 16-10z"/></g>
- <g transform="translate(384 341)"><path d="M0 0l22 22L44 0l22 22L88 0l22 22L132 0m-132 16 22 22 22-22 22 22 22-22 22 22 22-22" stroke-dasharray="5 7"/><path d="M0 52h132" stroke-dasharray="4 7"/></g>
- <g transform="translate(680 340)"><path d="M-30 0h60M-22 0v18Q-43 39-31 68Q0 87 31 68Q43 39 22 18V0M-30 46Q0 27 30 46M-29 59Q0 40 29 59"/><path d="M-17 12h34"/></g>
+<defs>
+ <filter id="soft"><feGaussianBlur stdDeviation="1.25"/></filter>
+ <linearGradient id="ink" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#647b45" stop-opacity="0"/><stop offset=".5" stop-color="#647b45" stop-opacity=".23"/><stop offset="1" stop-color="#647b45" stop-opacity=".07"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#a1b784" stop-opacity=".20"/><stop offset="1" stop-color="#a1b784" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="550" cy="176" rx="200" ry="167" fill="url(#halo)"/>
+<!-- One continuous embroidered diamond-vine motif, not scattered objects. -->
+<g transform="translate(348 2) rotate(12 200 200)" filter="url(#soft)" stroke="url(#ink)" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M388 18C290 46 240 120 209 198S126 347 11 388" stroke-width="3" stroke-dasharray="5 7"/>
+ <path d="M375 30 316 18 272 69 331 78Z M319 88l-56-16-45 49 57 15Z M267 151l-55-15-40 53 56 13Z M223 219l-56-16-44 49 55 15Z M168 282l-58-14-43 51 56 13Z M106 341l-56-15-39 49 54 13Z" stroke-width="3"/>
+ <path d="M333 42l6 16-19 3-6-15zM276 104l6 15-19 3-6-15zM229 168l6 16-19 3-6-16zM183 237l6 15-19 3-6-15zM128 299l6 16-19 3-6-16zM68 359l6 15-19 3-6-15z" stroke-width="2.3"/>
+ <path d="M295 55c-28 5-43-4-49-25 19-5 37 2 49 25ZM240 124c-28 5-43-4-49-25 19-5 37 2 49 25ZM190 193c-28 5-43-4-49-25 19-5 37 2 49 25ZM137 259c-28 5-43-4-49-25 19-5 37 2 49 25ZM77 320c-28 5-43-4-49-25 19-5 37 2 49 25Z" stroke-width="2"/>
 </g>
-<g stroke="#f4e3b8" opacity=".13" stroke-width="2.5" filter="url(#mist)"><path d="M450 22l14 14-14 14-14-14zM198 150l10 10-10 10-10-10zM365 263l12 12-12 12-12-12z"/></g>
 </svg>
