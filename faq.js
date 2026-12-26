@@ -1,12 +1,16 @@
 (() => {
   'use strict';
   const knowledge = [
+    {id:'flowers',title:'শাড়ির কাপড়ের ফুল',patterns:[/শাড়ির কাপড়ের ফুল|শাড়ির কাপড়ের ফুল|ফুলের তোড়া|ফুলের তোড়া|sari flower|saree flower|fabric flower|bouquet/iu],text:'৫টি কাপড়ের ফুলের তোড়ার প্রস্তাবিত মূল্য ৳৬৯৯। কাপড় ও চূড়ান্ত মাপ নমুনার পর জানানো হবে।',link:'sari-flowers.html',label:'পণ্য ও গল্প দেখুন'},
+    {id:'coaster',title:'লোকজ কোস্টার',patterns:[/কোস্টার|coaster|rickshaw art|রিকশা.?আর্ট/iu],text:'৪ পিস লোকজ কোস্টার সেটের প্রস্তাবিত মূল্য ৳১,১৯৯। উপকরণ, মাপ ও ফিনিশ নমুনা যাচাই শেষে প্রকাশ হবে।',link:'folk-coasters.html',label:'পণ্য ও গল্প দেখুন'},
+    {id:'notebook',title:'নকশার নোটবুক',patterns:[/নোটবুক|জার্নাল|ডায়েরি|ডায়েরি|notebook|journal|diary/iu],text:'নকশার একটি নোটবুকের প্রস্তাবিত মূল্য ৳৪৯৯। কাগজ, মাপ ও পৃষ্ঠাসংখ্যা চূড়ান্ত নয়।',link:'nakshi-notebook.html',label:'পণ্য ও গল্প দেখুন'},
+    {id:'clay',title:'মাটির কারুকাজ',patterns:[/মাটির পাত্র|মাটির বাটি|মাটির কারুকাজ|টেরাকোটা|মৃৎশিল্প|terracotta|clay bowl|clay decor|pottery/iu],text:'দুটি ছোট মাটির সাজসজ্জার পাত্রের প্রস্তাবিত মূল্য ৳৪৯৯। খাদ্য-সংস্পর্শ নিরাপত্তা যাচাই হয়নি।',link:'clay-decor.html',label:'পণ্য ও গল্প দেখুন'},
     {id:'basket',title:'কুঞ্জবনের হাতে বোনা ঝুড়ি',patterns:[/ঝুড়ি|ঝুড়ি|ঝুরি|basket|hogla|kaisa|হোগলা|কাইসা|বেতের ঝুড়ি|বেতের ঝুড়ি|woven tray|nesting/iu],text:'প্রস্তাবিত মূল্য: হ্যান্ডেলওয়ালা ঝুড়ি ৳৫৪৯, তিনটির নেস্টেড স্টোরেজ সেট ৳৯৯৯, আয়তাকার ট্রে ৳৪৪৯। উপকরণ, মাপ ও চূড়ান্ত মূল্য যাচাইয়ের পর প্রকাশ হবে।',link:'woven-baskets.html',label:'ঝুড়ির সংগ্রহ'},
     {id:'chocolate',title:'কুঞ্জবন চকলেট',patterns:[/চকলেট|চকোলেট|ট্রাফল|চকোলাট|chocolate|truffle|roasted nuts|classic milk|dark chocolate/iu],text:'প্রস্তাবিত ৬০ গ্রাম ক্লাসিক মিল্ক ৳১৯৯, ডার্ক ৳২২৯, রোস্টেড নাটস ৳২৪৯ এবং ৯-পিস ট্রাফল বক্স ৳৭৪৯। চূড়ান্ত মূল্য, উপাদান ও অ্যালার্জেন তথ্য যাচাইয়ের আগে বিক্রি শুরু হবে না।',link:'chocolates.html',label:'চকলেটের সংগ্রহ'},
     {id:'offer',title:'ফ্যামিলি অফার',patterns:[/ফ্যামিলি|family|offer|অফার|discount|ছাড়|ছাড়|সাশ্রয়|সাশ্রয়|bundle|কম্বো/iu],text:'২ কেজি পাটালি গুড়ের প্রস্তাবিত মূল্য ৳৯৪৯। দুটি ১ কেজির প্যাকের তুলনায় ৳৪৯ কম। প্রস্তাবিত ডেলিভারি ৳৫০সহ সম্ভাব্য মোট ৳৯৯৯।',link:'patali-gur.html#family-offer',label:'ফ্যামিলি প্যাক দেখুন'},
     {id:'delivery',title:'ডেলিভারি',patterns:[/ডেলিভারি|ডেলিভারী|কুরিয়ার|কুরিয়ার|delivery|shipping|courier|ঢাকা|dhaka|কুমিল্লা|cumilla|comilla/iu],text:'প্রস্তাবিত ডেলিভারি চার্জ ৳৫০। কুমিল্লায় প্রাথমিক সেবার প্রস্তুতি চলছে; এলাকার তালিকা ও সময় এখনো চূড়ান্ত নয়।',link:'patali-gur.html#faq',label:'গুড় নিয়ে জিজ্ঞাসা'},
-    {id:'kantha',title:'নকশিকাঁথা',patterns:[/নকশ[িী]?\s*ক[াাঁ]+থা|কাঁথা|kantha|nakshi|nakshi katha|embroidery|কারুশিল্প|craft/iu],text:'নকশিকাঁথা ও ঐতিহ্যবাহী কারুশিল্প সংগ্রহের প্রস্তুতি চলছে। চূড়ান্ত নকশা, মাপ, মূল্য ও প্রাপ্যতা এখনো নির্ধারিত নয়।',link:'nakshi-kantha.html',label:'নকশিকাঁথার গল্প'},
-    {id:'hoodie',title:'পোশাক ও হুডি',patterns:[/হুডি|hoodie|clothes|clothing|পোশাক|সাইজ চার্ট|size chart|gsm/iu],text:'বাংলার শেকড় হুডির নিজস্ব নকশা প্রস্তুতির পর্যায়ে। কাপড়, মাপ ও মূল্য চূড়ান্ত হলে জানানো হবে।',link:'hoodie.html',label:'হুডির গল্প'},
+    {id:'kantha',title:'নকশিকাঁথা',patterns:[/নকশ[িী]?\s*ক[াাঁ]+থা|কাঁথা|kantha|nakshi|nakshi katha|embroidery|কারুশিল্প|craft/iu],text:'নকশিকাঁথার ছোট ওয়াল হ্যাংগিংয়ের প্রস্তাবিত মূল্য ৳১,৪৯৯। চূড়ান্ত মাপ, উপকরণ ও প্রাপ্যতা নমুনা যাচাই শেষে জানানো হবে।',link:'nakshi-kantha.html',label:'নকশিকাঁথার গল্প'},
+    {id:'hoodie',title:'পোশাক ও হুডি',patterns:[/হুডি|hoodie|clothes|clothing|পোশাক|সাইজ চার্ট|size chart|gsm/iu],text:'বাংলার শেকড় হুডির প্রস্তাবিত মূল্য ৳১,০৯৯। কাপড়, মাপ ও চূড়ান্ত মূল্য নমুনা যাচাই শেষে জানানো হবে।',link:'hoodie.html',label:'হুডির গল্প'},
     {id:'payment',title:'পেমেন্ট',patterns:[/পেমেন্ট|পেমেন্?ট|বিকাশ|নগদ|রকেট|bkash|nagad|rocket|payment|\bcod\b|cash on delivery|pay money|টাকা পাঠা/iu],text:'পেমেন্ট ও অর্ডার নেওয়া এখনো চালু হয়নি। কোনো নম্বরে অর্থ পাঠাবেন না।',link:'checkout.html',label:'কার্ট দেখুন'},
     {id:'return',title:'ফেরত ও বদল',patterns:[/রিটার্ন|ফেরত|ক্ষতিগ্রস্ত|বদল|রিপ্লেস|refund|return|replacement|damag/iu],text:'ফেরত বা ক্ষতিগ্রস্ত পণ্য বদলের চূড়ান্ত নিয়ম বিক্রি শুরুর আগে প্রকাশ করা হবে।'},
     {id:'source',title:'গুড়ের উৎস',patterns:[/উৎস|রাজশাহী|রাজশাহি|কোথা থেকে|কোথাকার|source|origin|rajshahi|supplier/iu],text:'রাজশাহীর খেজুরের পাটালি সংগ্রহের প্রস্তুতি চলছে। নির্দিষ্ট উৎপাদক ও ব্যাচের তথ্য এখনো নিশ্চিত করা হয়নি।',link:'patali-gur.html#story',label:'গুড়ের গল্প পড়ুন'},
@@ -31,6 +35,7 @@
     const excluded=new Set();
     if(['kantha','hoodie','delivery','gift','wholesale','contact','payment','return'].some(id=>ids.has(id)))excluded.add('price');
     if(ids.has('offer'))excluded.add('price');
+    if(['flowers','coaster','notebook','clay'].some(id=>ids.has(id)))for(const id of ['price','offer','gift','source','purity','storage','process','recipe','order','brand','delivery','kantha','basket'])excluded.add(id);
     if(ids.has('basket'))for(const id of ['price','offer','gift','source','purity','storage','process','recipe','order','brand','delivery','kantha'])excluded.add(id);
     if(ids.has('chocolate'))for(const id of ['price','offer','gift','source','purity','storage','process','recipe','order','brand','delivery'])excluded.add(id);
     if(ids.has('payment'))excluded.add('order');
