@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const dist = path.join(root, 'dist');
-const publicFiles = ['index.html','products.html','food.html','clothing.html','crafts.html','gifts.html','chocolates.html','woven-baskets.html','sari-flowers.html','folk-coasters.html','nakshi-notebook.html','clay-decor.html','patali-gur.html','hoodie.html','nakshi-kantha.html','about.html','story.html','recipes.html','checkout.html','inbox.html','settings.html','fonts.css','styles.css','story.css','sections.css','script.js','journey.js','catalog.js','faq.js','locale.js','home-slider.js'];
+const publicFiles = ['index.html','products.html','food.html','clothing.html','crafts.html','gifts.html','chocolates.html','woven-baskets.html','sari-flowers.html','folk-coasters.html','nakshi-notebook.html','clay-decor.html','patali-gur.html','hoodie.html','nakshi-kantha.html','about.html','story.html','recipes.html','checkout.html','inbox.html','settings.html','fonts.css','styles.css','story.css','sections.css','premium.css','script.js','journey.js','catalog.js','faq.js','locale.js','home-slider.js'];
 const publicAssets = ['hoodie-concept.svg','botanical-grove.svg','brand-pattern.svg','heritage-mist.svg','kunjabon-icon.svg','kunjabon-logo.svg'];
 fs.rmSync(dist,{recursive:true,force:true});
 fs.mkdirSync(path.join(dist,'assets','fonts'),{recursive:true});
