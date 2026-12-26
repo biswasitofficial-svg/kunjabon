@@ -139,3 +139,119 @@
  .catalog-grid.swipe-products>.catalog-product{scroll-snap-align:start;min-width:0;flex:0 0 82%}
  .catalog-grid.swipe-products>.catalog-product:only-child{flex-basis:100%}
 }
+
+/* 26 Dec: consistent editorial hierarchy and app navigation. */
+.nav-icon,.nav-count{display:none}
+.landing-page .main-nav a[aria-current=location]{color:#183d2b;font-weight:700}
+.landing-page .main-nav a[aria-current=location]:after{right:0}
+.landing-page .nav-cart{position:relative}
+.landing-page .nav-cart .nav-count:not([hidden]){display:inline-grid;place-items:center;min-width:1.35rem;height:1.35rem;padding:0 3px;border-radius:50%;background:#183d2b;color:#fff9ec;font:700 10px/1 var(--sans)}
+.collection-intro{text-align:center;padding-block:clamp(32px,4.6vw,60px)}
+.collection-intro>p:not(.section-kicker){margin-inline:auto}
+.collection-intro h1{font-size:clamp(32px,4vw,52px)}
+.section-heading{display:flex;align-items:center;flex-direction:column;text-align:center;gap:7px;margin-bottom:24px}
+.section-heading>p,.section-heading>div:last-child>p{max-width:680px;margin:0 auto}
+.section-heading h2{margin:4px 0}
+.collection-band>.section-wrap>h2,.heritage-section>.section-wrap>h2,.heritage-section>.section-wrap>.section-kicker,.heritage-section>.section-wrap>p:not(.section-kicker){text-align:center}
+.collection-band,.catalog-group,.related-collections{padding-block:clamp(30px,4vw,54px)}
+.collection-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.collection-card{padding:20px;border-radius:10px}
+.collection-card h3{margin-top:15px}
+.collection-card-top{display:block}
+.collection-card-top .collection-state{display:block;width:fit-content;margin-top:6px}
+.catalog-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));max-width:1060px;margin-inline:auto}
+.catalog-grid:has(>.catalog-product:only-child){max-width:540px}
+.catalog-grid:has(>.catalog-product:nth-child(2):last-child){max-width:850px}
+.catalog-product{border-radius:12px;display:flex;flex-direction:column}
+.catalog-card-copy{display:flex;flex-direction:column;gap:4px}
+.catalog-card-copy h3{margin-top:8px}
+.catalog-card-copy p{margin:0}
+.catalog-card-copy .collection-link{margin-top:8px}
+.catalog-card-link{flex:1}
+.catalog-pack-visual{aspect-ratio:4/3;height:auto;min-height:180px;width:100%}
+.catalog-pack-visual .mock-pouch{transform:scale(.82)}
+.catalog-filter{justify-content:center}
+.catalog-filter button{border-radius:99px}
+.collection-actions{justify-content:center;text-align:center}
+.gallery-hint{text-align:center}
+.mobile-hint{display:none}
+.home-page .hero{min-height:0;padding-block:clamp(34px,5vw,70px)}
+.home-page .hero-copy{text-align:center}
+.home-page .hero-copy .eyebrow,.home-page .hero-actions{justify-content:center}
+.home-page .hero-description{margin-inline:auto}
+.home-page .hero-actions{flex-wrap:wrap;gap:15px}
+.home-page .hero-launch-state{margin-inline:auto}
+.brand-products{padding-block:clamp(32px,5vw,65px);background:#fffdf8}
+.brand-shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
+.compact-family{background:#f2e9d8;border-block:1px solid #c9bfaa;padding-block:clamp(28px,4vw,56px)}
+.family-summary{display:grid;grid-template-columns:1fr .8fr;align-items:center;gap:clamp(24px,5vw,55px);max-width:850px;margin:auto}
+.family-summary h2,.brand-journey h2,.compact-order h2{font:700 clamp(27px,3.5vw,42px)/1.45 var(--bn);color:#183d2b;margin:8px 0}
+.family-summary p:not(.section-kicker){color:#40533b}
+.family-summary-art .product-visual{height:250px;border-radius:12px}
+.family-summary-art .catalog-credit{margin:8px 0 0;text-align:center}
+.brand-journey{background:#fffdf8;padding-block:clamp(36px,5vw,70px)}
+.journey-milestones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:0;list-style:none;text-align:left;margin:0}
+.journey-milestones li{border-top:3px solid #647b45;border-bottom:1px solid #c9bfaa;padding:22px;background:#f6f0e4;border-radius:8px}
+.journey-milestones b{font:700 13px var(--bn);color:#426135}
+.journey-milestones h3{font:700 21px/1.5 var(--bn);color:#183d2b;margin:12px 0 5px}
+.journey-milestones p{font-size:14px;line-height:1.85;margin:0;color:#40533b}
+.compact-order{text-align:center}
+.compact-order>p:not(.section-kicker){max-width:680px;margin:10px auto 22px;color:#40533b}
+.home-page .faq-list{max-width:760px}
+.home-page .faq-section,.product-faq .faq-section{padding-block:clamp(35px,5vw,68px)}
+.product-faq{background:#fffdf8;border-top:1px solid #b9c6ae}
+.product-faq .faq-group{background:#f2e9d8;border:1px solid #c9bfaa}
+.heritage-section .concept-detail .real-photo img{aspect-ratio:4/3;object-fit:cover}
+.recipes-page .recipe-page>h1,.recipes-page .recipe-page>.section-kicker,.recipes-page .recipe-intro{text-align:center}
+.recipes-page .recipe-intro{margin-inline:auto}
+.recipes-page .recipe-page>.real-photo{margin-inline:auto}
+.checkout-page .order-intro .page-title{color:#183d2b;margin:6px 0;line-height:1.4}
+.checkout-page .order-intro>.section-kicker{color:#40533b}
+.checkout-page .order-intro>p{color:#40533b}
+.checkout-page .order-intro{max-width:650px;margin-inline:auto}
+.catalog-filter,.swipe-products,.products-section .product-grid{scrollbar-width:none!important;-ms-overflow-style:none}
+.catalog-filter::-webkit-scrollbar,.swipe-products::-webkit-scrollbar,.products-section .product-grid::-webkit-scrollbar{display:none}
+@media(min-width:701px) and (max-width:1000px){.brand-shelf,.collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  html{scroll-padding-top:70px}
+  main section[id]{scroll-margin-top:8px}
+  .landing-page{padding-bottom:calc(75px + env(safe-area-inset-bottom))}
+  .landing-page .site-header{height:58px;min-height:58px;grid-template-rows:1fr;padding:0 12px;backdrop-filter:none;-webkit-backdrop-filter:none;background:#f2e9d8}
+  .landing-page .main-nav{position:fixed;inset:auto 0 0;width:100%;max-width:none;min-height:64px;padding:5px 5px calc(5px + env(safe-area-inset-bottom));background:#fffdf8;border-top:1px solid #c9bfaa;box-shadow:0 -4px 18px #183d2b12;z-index:70;display:flex;flex-direction:row;justify-content:space-around;align-items:stretch;gap:2px;border-radius:0;overflow:visible}
+  .landing-page .main-nav>a:not(.button){flex:1;display:flex;flex-direction:column;gap:3px;height:54px;padding:2px 1px;border:0;border-radius:9px;color:#40533b;font:650 10px/1.25 var(--sans);min-width:0;text-align:center;position:relative}
+  .landing-page .main-nav>a[aria-current=location]{background:#e5ecdc;color:#183d2b}
+  .landing-page .main-nav .nav-icon{display:block;width:23px;height:23px}
+  .landing-page .nav-cart .nav-count:not([hidden]){position:absolute;top:1px;right:calc(50% - 22px)}
+  .landing-page .mobile-buybar{display:none!important}
+  .catalog-page .catalog-filter-wrap{top:var(--catalog-header-height,58px)}
+  .catalog-filter{justify-content:flex-start;padding-bottom:3px}
+  .catalog-filter button{scroll-margin-inline:5px}
+  .brand-shelf{grid-template-columns:none}
+  .collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .collection-card{padding:14px 11px}
+  .collection-card h3{font-size:20px}
+  .collection-card p{font-size:13px;line-height:1.75;margin-bottom:6px}
+  .collection-card .collection-label{font-size:10px}
+  .collection-card .collection-link{font-size:12px;gap:4px}
+  .collection-intro{padding-block:28px}
+  .mobile-hint{display:block}
+  .catalog-pack-visual{min-height:190px}
+  .catalog-card-copy{padding:15px}
+  .home-page .hero{padding-block:25px;gap:20px}
+  .home-page .hero-copy h1{margin:12px 0}
+  .home-page .hero-description{font-size:15px;line-height:1.8}
+  .home-page .hero-actions{margin-top:20px}
+  .family-summary,.journey-milestones{grid-template-columns:1fr;gap:14px}
+  .family-summary>div:first-child{text-align:center}
+  .family-summary-art .product-visual{height:190px}
+  .journey-milestones li{padding:15px}
+  .journey-intro,.enjoy-heading{text-align:center}
+  .checkout-page .order-intro .page-title{font-size:29px}
+  .checkout-page .order-section{padding-block:24px 34px}
+  .checkout-page .order-intro>p{font-size:14px}
+}
+@media print{.recipes-page .site-header,.recipes-page .site-footer,.recipes-page .main-nav{display:none!important}.recipes-page{padding:0}}
+.landing-page .section-heading{display:flex;align-items:center;flex-direction:column}
+.catalog-group .section-heading>div:last-child p{margin:0 auto 8px;text-align:center}
+.landing-page .section-heading>div:last-child{max-width:680px;margin-inline:auto}
+@media(max-width:700px){.landing-page .section-heading>p{margin-top:4px}}

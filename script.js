@@ -28,6 +28,7 @@ const stickyBuy=document.querySelector("#sticky-buy");
 function renderCart(){
   const {count,subtotal,total}=cartTotals();
   setText("#cart-count",String(count));
+  document.querySelectorAll("[data-nav-count]").forEach(node=>{node.hidden=!count;node.textContent=String(count);node.closest("a")?.setAttribute("aria-label",count?"Checkout preview, "+count+" packs":"Checkout preview");});
   setText("#sticky-product-label",count?count+" pack"+(count===1?"":"s")+" in your cart":"Choose your pack");
   setText("#sticky-product-price",count?money(subtotal)+" · Checkout":"Checkout");
   if(stickyBuy)updateBuybar();
