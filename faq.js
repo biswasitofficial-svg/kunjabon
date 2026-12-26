@@ -1,6 +1,8 @@
 (() => {
   'use strict';
   const knowledge = [
+    {id:'basket',title:'কুঞ্জবনের হাতে বোনা ঝুড়ি',patterns:[/ঝুড়ি|ঝুড়ি|ঝুরি|basket|hogla|kaisa|হোগলা|কাইসা|বেতের ঝুড়ি|বেতের ঝুড়ি|woven tray|nesting/iu],text:'প্রস্তাবিত মূল্য: হ্যান্ডেলওয়ালা ঝুড়ি ৳৫৪৯, তিনটির নেস্টেড স্টোরেজ সেট ৳৯৯৯, আয়তাকার ট্রে ৳৪৪৯। উপকরণ, মাপ ও চূড়ান্ত মূল্য যাচাইয়ের পর প্রকাশ হবে।',link:'woven-baskets.html',label:'ঝুড়ির সংগ্রহ'},
+    {id:'chocolate',title:'কুঞ্জবন চকলেট',patterns:[/চকলেট|চকোলেট|ট্রাফল|চকোলাট|chocolate|truffle|roasted nuts|classic milk|dark chocolate/iu],text:'প্রস্তাবিত ৬০ গ্রাম ক্লাসিক মিল্ক ৳১৯৯, ডার্ক ৳২২৯, রোস্টেড নাটস ৳২৪৯ এবং ৯-পিস ট্রাফল বক্স ৳৭৪৯। চূড়ান্ত মূল্য, উপাদান ও অ্যালার্জেন তথ্য যাচাইয়ের আগে বিক্রি শুরু হবে না।',link:'chocolates.html',label:'চকলেটের সংগ্রহ'},
     {id:'offer',title:'ফ্যামিলি অফার',patterns:[/ফ্যামিলি|family|offer|অফার|discount|ছাড়|ছাড়|সাশ্রয়|সাশ্রয়|bundle|কম্বো/iu],text:'২ কেজি পাটালি গুড়ের প্রস্তাবিত মূল্য ৳৯৪৯। দুটি ১ কেজির প্যাকের তুলনায় ৳৪৯ কম। প্রস্তাবিত ডেলিভারি ৳৫০সহ সম্ভাব্য মোট ৳৯৯৯।',link:'patali-gur.html#family-offer',label:'ফ্যামিলি প্যাক দেখুন'},
     {id:'delivery',title:'ডেলিভারি',patterns:[/ডেলিভারি|ডেলিভারী|কুরিয়ার|কুরিয়ার|delivery|shipping|courier|ঢাকা|dhaka|কুমিল্লা|cumilla|comilla/iu],text:'প্রস্তাবিত ডেলিভারি চার্জ ৳৫০। কুমিল্লায় প্রাথমিক সেবার প্রস্তুতি চলছে; এলাকার তালিকা ও সময় এখনো চূড়ান্ত নয়।',link:'patali-gur.html#faq',label:'গুড় নিয়ে জিজ্ঞাসা'},
     {id:'kantha',title:'নকশিকাঁথা',patterns:[/নকশ[িী]?\s*ক[াাঁ]+থা|কাঁথা|kantha|nakshi|nakshi katha|embroidery|কারুশিল্প|craft/iu],text:'নকশিকাঁথা ও ঐতিহ্যবাহী কারুশিল্প সংগ্রহের প্রস্তুতি চলছে। চূড়ান্ত নকশা, মাপ, মূল্য ও প্রাপ্যতা এখনো নির্ধারিত নয়।',link:'nakshi-kantha.html',label:'নকশিকাঁথার গল্প'},
@@ -15,7 +17,7 @@
     {id:'wholesale',title:'পাইকারি',patterns:[/পাইকারি|পাইকারী|হোলসেল|wholesale|bulk|dealer|ডিলার|b2b/iu],text:'পাইকারি মূল্য ও সরবরাহের শর্ত এখনো প্রকাশ করা হয়নি।'},
     {id:'order',title:'অর্ডার',patterns:[/অর্ডার|কিনতে|কেনা|buy|order|purchase|checkout|cart|কার্ট/iu],text:'অর্ডার নেওয়া এখনো শুরু হয়নি। গুড়ের পছন্দের প্যাক কার্টে রেখে সম্ভাব্য মোট মূল্য দেখতে পারেন।',link:'checkout.html',label:'কার্ট দেখুন'},
     {id:'price',title:'গুড়ের প্যাক ও মূল্য',patterns:[/দাম|মূল্য|কত টাকা|কতো টাকা|price|cost|\bkg\b|কেজি|গ্রাম|gram|৫০0|500g|৫০০|প্যাক|pack/iu],text:'গুড়ের প্রস্তাবিত প্যাক মূল্য: ৫০০ গ্রাম ৳২৬৯, ১ কেজি ৳৪৯৯, ২ কেজি ৳৯৪৯। ডেলিভারি আলাদা।',link:'patali-gur.html#products',label:'প্যাকগুলো দেখুন'},
-    {id:'gift',title:'উপহার',patterns:[/উপহার|gift|gifting|গিফট/iu],text:'পরিবারের জন্য ২ কেজি গুড়ের প্যাক ও নকশিকাঁথা উপহারের সংগ্রহ হিসেবে রাখা হয়েছে। নকশিকাঁথার মূল্য চূড়ান্ত নয়।',link:'gifts.html',label:'উপহারের সংগ্রহ'},
+    {id:'gift',title:'উপহার',patterns:[/উপহার|gift|gifting|গিফট/iu],text:'পরিবারের জন্য পাটালি গুড়ের প্যাক, নকশিকাঁথা, হাতে বোনা ঝুড়ি এবং প্রিমিয়াম চকলেট গিফট সংগ্রহ রয়েছে। প্রদর্শিত মূল্য প্রস্তাবিত; অর্ডার এখনো শুরু হয়নি।',link:'gifts.html',label:'উপহারের সংগ্রহ'},
     {id:'contact',title:'যোগাযোগ',patterns:[/যোগাযোগ|ফোন নম্বর|মোবাইল নম্বর|contact|phone|whatsapp|হোয়াটসঅ্যাপ|হোয়াটসঅ্যাপ/iu],text:'যাচাইকৃত ব্যবসায়িক যোগাযোগের তথ্য এখনো প্রকাশ করা হয়নি।'},
     {id:'brand',title:'কুঞ্জবন',patterns:[/কী কী পণ্য|কি কি পণ্য|কোন পণ্য|কুঞ্জবন কি|কুঞ্জবন কী|kunjabon|collection|ক্যাটাগরি|category|কি পাব|কী পাব/iu],text:'কুঞ্জবন বাংলার আঞ্চলিক খাবার, পোশাক, ঐতিহ্যবাহী কারুশিল্প ও উপহারের সংগ্রহ। প্রথম সংগ্রহ পাটালি গুড়।',link:'products.html',label:'সব সংগ্রহ'}
   ];
@@ -29,6 +31,8 @@
     const excluded=new Set();
     if(['kantha','hoodie','delivery','gift','wholesale','contact','payment','return'].some(id=>ids.has(id)))excluded.add('price');
     if(ids.has('offer'))excluded.add('price');
+    if(ids.has('basket'))for(const id of ['price','offer','gift','source','purity','storage','process','recipe','order','brand','delivery','kantha'])excluded.add(id);
+    if(ids.has('chocolate'))for(const id of ['price','offer','gift','source','purity','storage','process','recipe','order','brand','delivery'])excluded.add(id);
     if(ids.has('payment'))excluded.add('order');
     if(ids.has('kantha')||ids.has('hoodie'))excluded.add('order');
     return hits.filter(k=>!excluded.has(k.id)).slice(0,3);

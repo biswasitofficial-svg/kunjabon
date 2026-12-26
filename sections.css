@@ -337,3 +337,41 @@
  .gift-choices span{font-size:12px}
  .offer-recipe{display:block;margin:12px auto 0;width:fit-content}
 }
+
+/* Kunjabon Chocolates: gift-led collection, a coordinated warm cocoa palette. */
+.chocolate-card-image{object-fit:cover;object-position:center}
+.chocolate-page{--cocoa:#493020;--choc-cream:#f2e9d8}
+.chocolate-hero{background:#183d2b;color:#fff9ef;border-bottom:1px solid #183d2b}
+.chocolate-hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(26px,5vw,70px);padding-block:clamp(30px,5vw,64px)}
+.chocolate-hero-copy{text-align:center}
+.chocolate-hero-copy .collection-breadcrumb,.chocolate-hero-copy .section-kicker,.chocolate-hero-copy>p{color:#edf1e1}
+.chocolate-hero-copy h1{font:700 clamp(34px,5vw,58px)/1.3 var(--bn);color:#fff9ef;letter-spacing:-.03em;margin:12px 0 15px}
+.chocolate-hero-copy h1 em{font-style:normal;color:#d2dfb7}
+.chocolate-hero-copy>p{max-width:500px;margin:10px auto 20px;line-height:1.9}
+.chocolate-hero-copy .button{background:#f2e9d8;color:#183d2b;border-color:#f2e9d8}
+.chocolate-hero-copy .chocolate-status{font-size:13px;margin-top:13px}
+.chocolate-hero-image img{aspect-ratio:1/1;border-radius:12px;object-fit:cover}
+.chocolate-hero-image figcaption{color:#edf1e1}
+.chocolate-collection,.chocolate-story{padding-block:clamp(30px,5vw,60px)}
+.chocolate-collection{background:#fffdf8}
+.chocolate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.chocolate-variant{background:#f7f1e5;border:1px solid #c9bfaa;border-radius:12px;min-width:0;overflow:hidden;scroll-margin-top:85px}
+.chocolate-variant .real-photo img{aspect-ratio:1;border-radius:0}
+.chocolate-variant-copy{padding:15px}
+.chocolate-variant h3{font:700 21px/1.5 var(--bn);color:#183d2b;margin:6px 0}
+.chocolate-variant-copy p:not(.collection-label){font:500 14px/1.8 var(--bn);color:#40533b;margin:8px 0}
+.chocolate-price{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px;color:#40533b;font:600 12px/1.5 var(--bn)}
+.chocolate-price strong{color:#183d2b;font:800 19px/1.5 var(--bn)}
+.chocolate-story{background:#f2e9d8}
+.gift-choices-expanded{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chocolate-care{max-width:700px;margin:10px auto;text-align:center;font:500 14px/1.8 var(--bn);color:#40533b}
+@media(max-width:960px){.chocolate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.chocolate-hero-grid{grid-template-columns:1fr;gap:16px}.chocolate-hero-copy>p{margin-bottom:15px}.chocolate-hero-image{max-width:450px;margin:auto}.chocolate-variant-copy{padding:12px}.chocolate-variant h3{font-size:17px}.chocolate-variant-copy p:not(.collection-label){font-size:13px}.chocolate-price{display:block}.chocolate-price strong{display:block}.gift-choices-expanded{grid-template-columns:1fr;gap:8px}.chocolate-grid{gap:10px}.chocolate-variant .collection-label{font-size:10px}}
+/* Natural woven collection shares the same family of cards. */
+.basket-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.basket-gifting{background:#f2e9d8;padding-block:clamp(32px,5vw,65px)}
+.basket-gifting .concept-detail{align-items:center;text-align:center;max-width:1000px}
+.basket-gifting .concept-detail h2{color:#183d2b;font:700 clamp(27px,3.5vw,40px)/1.45 var(--bn);margin:8px 0}
+.basket-gifting .real-photo img{aspect-ratio:1;object-fit:cover}
+@media(min-width:1100px){.brand-shelf{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.brand-shelf .catalog-card-copy{padding:13px}.brand-shelf .catalog-card-copy h3{font-size:20px}}
+@media(max-width:700px){.basket-grid{grid-template-columns:1fr}.basket-variant{display:grid;grid-template-columns:minmax(0,42%) 1fr;align-items:center}.basket-variant .real-photo img{height:100%;min-height:155px;aspect-ratio:1}.basket-variant .chocolate-variant-copy{padding:12px}.basket-gifting .concept-detail{grid-template-columns:1fr}}

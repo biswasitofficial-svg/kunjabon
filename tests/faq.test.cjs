@@ -14,3 +14,6 @@ const queries=[
 for(const [q,id,expect] of queries)test(q,()=>{const result=answerQuestion(q);assert.equal(result[0].id,id);assert.ok(result[0].text.includes(expect));if(['delivery','hoodie','kantha','wholesale','offer'].includes(id))assert.ok(!result.some(r=>r.id==='price'));});
 test('unknown question has no fabricated response',()=>assert.deepEqual(answerQuestion('astronomy black holes'),[]));
 test('empty question',()=>assert.deepEqual(answerQuestion(' '),[]));
+test('chocolate price never returns gur price',()=>{const results=answerQuestion('চকলেটের দাম কত?');assert.equal(results[0].id,'chocolate');assert.ok(results[0].text.includes('৳৭৪৯'));assert.ok(!results.some(r=>r.id==='price'));});
+test('chocolate gift offer never returns gur family offer',()=>{const results=answerQuestion('chocolate gift box offer');assert.deepEqual(results.map(r=>r.id),['chocolate']);});
+test('basket price uses basket facts only',()=>{const result=answerQuestion('হোগলার ঝুড়ির দাম কত?');assert.equal(result[0].id,'basket');assert.ok(result[0].text.includes('৳৫৪৯'));assert.ok(!result.some(r=>r.id==='price'));});
