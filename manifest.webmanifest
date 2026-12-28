@@ -1,0 +1,61 @@
+{
+  "name": "KUNJABON — কুঞ্জবন",
+  "short_name": "কুঞ্জবন",
+  "description": "বাংলার আঞ্চলিক স্বাদ, কারুশিল্প, পোশাক ও স্মৃতির সংগ্রহ।",
+  "id": "/",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "lang": "bn",
+  "dir": "ltr",
+  "theme_color": "#183D2B",
+  "background_color": "#F2E9D8",
+  "categories": ["shopping", "food", "lifestyle"],
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/kunjabon-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "সব পণ্য",
+      "short_name": "পণ্য",
+      "url": "/products.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "আপনার কার্ট",
+      "short_name": "কার্ট",
+      "url": "/checkout.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "কুঞ্জবনের গল্প",
+      "short_name": "গল্প",
+      "url": "/about.html",
+      "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

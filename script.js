@@ -131,3 +131,9 @@ if(storyChoice&&storyGo){
     target.querySelector('h2')?.focus({preventScroll:true});
   });
 }
+
+// Register offline-capable service worker after initial load.
+if(typeof navigator!=='undefined'&&'serviceWorker' in navigator&&typeof location!=='undefined'&&/^https?:$/.test(location.protocol)&&typeof window!=='undefined'&&typeof window.addEventListener==='function'){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{});});
+}
+
